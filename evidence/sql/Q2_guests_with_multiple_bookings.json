@@ -1,0 +1,30 @@
+{
+  "name": "Q2_guests_with_multiple_bookings",
+  "columns": [
+    "id",
+    "firstname",
+    "lastname",
+    "booking_count"
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "firstname": "Rahul",
+      "lastname": "Verma",
+      "booking_count": 2
+    },
+    {
+      "id": 2,
+      "firstname": "Meera",
+      "lastname": "Nair",
+      "booking_count": 2
+    },
+    {
+      "id": 6,
+      "firstname": "Daniel",
+      "lastname": "Joseph",
+      "booking_count": 2
+    }
+  ],
+  "rowCount": 3
+}

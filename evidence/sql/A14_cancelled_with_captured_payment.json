@@ -1,0 +1,22 @@
+{
+  "name": "A14_cancelled_with_captured_payment",
+  "columns": [
+    "booking_id",
+    "status",
+    "totalprice",
+    "payment_id",
+    "amount",
+    "payment_status"
+  ],
+  "rows": [
+    {
+      "booking_id": 9,
+      "status": "cancelled",
+      "totalprice": 7600,
+      "payment_id": 6,
+      "amount": 7600,
+      "payment_status": "captured"
+    }
+  ],
+  "rowCount": 1
+}

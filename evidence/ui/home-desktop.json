@@ -1,0 +1,319 @@
+{
+  "title": "Restful-booker-platform demo",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "documentWidth": 1440,
+  "horizontalOverflow": false,
+  "headings": [
+    {
+      "tag": "H1",
+      "text": "Welcome to Shady Meadows B&B"
+    },
+    {
+      "tag": "H3",
+      "text": "Check Availability & Book Your Stay"
+    },
+    {
+      "tag": "H2",
+      "text": "Our Rooms"
+    },
+    {
+      "tag": "H2",
+      "text": "Our Location"
+    },
+    {
+      "tag": "H3",
+      "text": "Contact Information"
+    },
+    {
+      "tag": "H3",
+      "text": "Send Us a Message"
+    }
+  ],
+  "links": [
+    {
+      "text": "Shady Meadows B&B",
+      "href": "/",
+      "aria": null
+    },
+    {
+      "text": "Rooms",
+      "href": "/#rooms",
+      "aria": null
+    },
+    {
+      "text": "Booking",
+      "href": "/#booking",
+      "aria": null
+    },
+    {
+      "text": "Amenities",
+      "href": "/#amenities",
+      "aria": null
+    },
+    {
+      "text": "Location",
+      "href": "/#location",
+      "aria": null
+    },
+    {
+      "text": "Contact",
+      "href": "/#contact",
+      "aria": null
+    },
+    {
+      "text": "Admin",
+      "href": "/admin",
+      "aria": null
+    },
+    {
+      "text": "Book Now",
+      "href": "#booking",
+      "aria": null
+    },
+    {
+      "text": "Book now",
+      "href": "/reservation/1?checkin=2026-12-04&checkout=2026-12-05",
+      "aria": null
+    },
+    {
+      "text": "Book now",
+      "href": "/reservation/2?checkin=2026-12-04&checkout=2026-12-05",
+      "aria": null
+    },
+    {
+      "text": "Book now",
+      "href": "/reservation/3?checkin=2026-12-04&checkout=2026-12-05",
+      "aria": null
+    },
+    {
+      "text": "Pigeon",
+      "href": "https://pigeon-maps.js.org/",
+      "aria": null
+    },
+    {
+      "text": "OpenStreetMap",
+      "href": "https://www.openstreetmap.org/copyright",
+      "aria": null
+    },
+    {
+      "text": "",
+      "href": "#",
+      "aria": null
+    },
+    {
+      "text": "",
+      "href": "#",
+      "aria": null
+    },
+    {
+      "text": "",
+      "href": "#",
+      "aria": null
+    },
+    {
+      "text": "Home",
+      "href": "#",
+      "aria": null
+    },
+    {
+      "text": "Rooms",
+      "href": "#",
+      "aria": null
+    },
+    {
+      "text": "Booking",
+      "href": "#",
+      "aria": null
+    },
+    {
+      "text": "Contact",
+      "href": "#",
+      "aria": null
+    },
+    {
+      "text": "Mark Winteringham",
+      "href": "http://www.mwtestconsultancy.co.uk",
+      "aria": null
+    },
+    {
+      "text": "Cookie-Policy",
+      "href": "/cookie",
+      "aria": null
+    },
+    {
+      "text": "Privacy-Policy",
+      "href": "/privacy",
+      "aria": null
+    },
+    {
+      "text": "Admin panel",
+      "href": "/admin",
+      "aria": null
+    }
+  ],
+  "buttons": [
+    {
+      "text": "",
+      "id": "",
+      "aria": null
+    },
+    {
+      "text": "Check Availability",
+      "id": "",
+      "aria": null
+    },
+    {
+      "text": "Submit",
+      "id": "",
+      "aria": null
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "id": "",
+      "name": null,
+      "placeholder": null,
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "labels": [],
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "id": "",
+      "name": null,
+      "placeholder": null,
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "labels": [],
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "id": "name",
+      "name": null,
+      "placeholder": null,
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "labels": [
+        "Name"
+      ],
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "email",
+      "id": "email",
+      "name": null,
+      "placeholder": null,
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "labels": [
+        "Email"
+      ],
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "tel",
+      "id": "phone",
+      "name": null,
+      "placeholder": null,
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "labels": [
+        "Phone"
+      ],
+      "required": false
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "id": "subject",
+      "name": null,
+      "placeholder": null,
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "labels": [
+        "Subject"
+      ],
+      "required": false
+    },
+    {
+      "tag": "TEXTAREA",
+      "type": null,
+      "id": "description",
+      "name": null,
+      "placeholder": null,
+      "ariaLabel": null,
+      "ariaLabelledby": null,
+      "labels": [],
+      "required": false
+    }
+  ],
+  "images": [
+    {
+      "src": "/images/room1.jpg",
+      "alt": "Single Room"
+    },
+    {
+      "src": "/images/room2.jpg",
+      "alt": "Single Room"
+    },
+    {
+      "src": "/images/room3.jpg",
+      "alt": "Single Room"
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/17/65998/42915.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/17/65998/42916.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/17/65998/42917.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/17/65999/42915.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/17/65999/42916.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/17/65999/42917.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/17/66000/42915.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/17/66000/42916.png",
+      "alt": ""
+    },
+    {
+      "src": "https://c.tile.openstreetmap.org/17/66000/42917.png",
+      "alt": ""
+    }
+  ],
+  "navTiming": {
+    "domContentLoaded": 4149,
+    "loadEventEnd": 4384,
+    "responseEnd": 3581,
+    "transferSize": 3480
+  },
+  "resourceCount": 34,
+  "resourceTransferBytes": 958814
+}

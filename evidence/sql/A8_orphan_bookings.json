@@ -1,0 +1,24 @@
+{
+  "name": "A8_orphan_bookings",
+  "columns": [
+    "booking_id",
+    "room_id",
+    "guest_id",
+    "problem"
+  ],
+  "rows": [
+    {
+      "booking_id": 7,
+      "room_id": 2,
+      "guest_id": 42,
+      "problem": "missing guest"
+    },
+    {
+      "booking_id": 6,
+      "room_id": 9,
+      "guest_id": 7,
+      "problem": "missing room"
+    }
+  ],
+  "rowCount": 2
+}

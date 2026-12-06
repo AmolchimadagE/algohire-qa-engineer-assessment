@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Algohire QA Engineer assessment - report</title>
+<style>
+  @page { size: A4; margin: 13mm 11mm 14mm 11mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.4pt; line-height: 1.36; color: #20262b; margin: 0; }
+  h1 { font-size: 22pt; line-height: 1.1; margin: 0 0 4px; color: #1f4d37; }
+  h2 { font-size: 14pt; margin: 18px 0 7px; padding-bottom: 3px; border-bottom: 2px solid #2f6f4e; color: #1f4d37; page-break-after: avoid; }
+  h3 { font-size: 10.8pt; margin: 12px 0 4px; color: #24352b; page-break-after: avoid; }
+  h4 { font-size: 9.8pt; margin: 8px 0 3px; }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 3px 0 7px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 10px; font-size: 8.2pt; }
+  th, td { border: 0.5px solid #c7d2ca; padding: 3px 4px; vertical-align: top; text-align: left; }
+  th { background: #edf3ee; font-weight: 600; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; }
+  pre { background: #f6f8f6; border-left: 3px solid #2f6f4e; padding: 5px 7px; margin: 4px 0 8px; white-space: pre-wrap; word-break: break-word; }
+  .cover { padding-top: 14mm; }
+  .sub { color: #4b5a50; font-size: 10.5pt; margin-bottom: 16px; }
+  .meta { color: #56645b; font-size: 8.6pt; }
+  .box { border: 1px solid #c7d2ca; background: #f8faf8; border-radius: 5px; padding: 7px 9px; margin: 8px 0; }
+  .bug { border: 1px solid #d3dcd5; border-radius: 5px; padding: 6px 8px 5px; margin: 7px 0 9px; page-break-inside: avoid; }
+  .bug h3 { margin: 0 0 3px; font-size: 9.8pt; }
+  .tag { display: inline-block; background: #e5efe8; border: 0.5px solid #b9cbbf; border-radius: 8px; padding: 0 6px; font-size: 7.4pt; color: #244733; margin-right: 4px; }
+  .sev { font-weight: 700; }
+  .critical { color: #8a1f1f; }
+  .high { color: #9a4b00; }
+  .medium { color: #6b5b00; }
+  .low { color: #4b5a50; }
+  .page { page-break-before: always; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .small { font-size: 8.2pt; }
+  .note { color: #56645b; font-size: 8.2pt; }
+  .ok { color: #1f6b3a; font-weight: 600; }
+  .kv td:first-child { width: 30%; background: #f5f8f6; font-weight: 600; }
+  .quote { border-left: 3px solid #b9cbbf; padding-left: 7px; color: #3d4a42; }
+  .toc td { border: none; padding: 2px 4px; }
+  .toc td:first-child { width: 8%; color: #56645b; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="meta">Algohire Technologies &middot; QA Engineer (Fresher, 0-1 year) &middot; take-home assessment</div>
+  <h1>Shady Meadows B&amp;B and Restful-booker<br>QA assessment report</h1>
+  <div class="sub">Product understanding, exploratory testing, API verification, SQL audit, bug reports and strategy</div>
+  <table class="kv">
+    <tr><td>Prepared</td><td>2026-12-05</td></tr>
+    <tr><td>Testing window</td><td>2026-12-04 to 2026-12-05, IST (UTC+05:30)</td></tr>
+    <tr><td>Product</td><td>https://automationintesting.online (Shady Meadows B&amp;B)</td></tr>
+    <tr><td>API</td><td>https://restful-booker.herokuapp.com</td></tr>
+    <tr><td>SQL</td><td>PostgreSQL 17 (PGlite) using the fixture in the brief; "now" = 2026-03-01 00:00</td></tr>
+    <tr><td>Client</td><td>Windows 11 Home 10.0.26300; Playwright 1.65.2 / Chromium 159.0.8154.6; 1440x900 and 375x812</td></tr>
+    <tr><td>Demo accounts</td><td>Product <code>admin / password</code>; API <code>admin / password123</code></td></tr>
+  </table>
+
+  <div class="box">
+    <strong>At a glance</strong>
+    <table class="toc">
+      <tr><td>Part 1</td><td>Product brief, users, flows, top 5 risks, assumptions and questions</td></tr>
+      <tr><td>Part 2</td><td>3 time-boxed exploratory sessions, one admin and one devtools-led</td></tr>
+      <tr><td>Part 3</td><td>35 test cases (UI 5, UX 5, Functional 12, Negative/Edge 7, Integration 3, Non-functional 3); 8 automation picks</td></tr>
+      <tr><td>Part 4</td><td>42-request Postman collection, 9-request chained flow, 92 assertions, 3 documentation mismatches, website/API comparison</td></tr>
+      <tr><td>Part 5</td><td>4 required queries, 20 data-audit queries, 2 data-to-API reproductions, 1 full data bug report</td></tr>
+      <tr><td>Part 6</td><td>13 real issues labelled by kind (website, API, data, accessibility, documentation, UX, integration)</td></tr>
+      <tr><td>Part 7</td><td>Test pyramid, smoke/regression/release, shared-data strategy, 3 measures, 5 prioritised improvements</td></tr>
+      <tr><td>Bonus</td><td>8 Playwright tests: 3 passing, 5 expected failures that document open defects; 42/42 Newman requests pass</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <strong>Top 3 risks found</strong>
+    <ol>
+      <li><strong>Money is not protected.</strong> Booking 2 is captured twice (15,000 against a 7,500 total), booking 8 is over-captured, and the product shows negative totals for reversed dates.</li>
+      <li><strong>Availability is not enforced.</strong> Room 1 has two overlapping confirmed bookings, and the product API accepts a booking for room id 9999, which does not exist.</li>
+      <li><strong>Validation is client-side only.</strong> Past dates, reversed dates, same-day stays and non-date strings reach the API; the UI then shows NaN or a generic "This page couldn't load" page.</li>
+    </ol>
+  </div>
+  <div class="note">Every claim in this report has a request/response or query output under <code>evidence/</code>. IDs and counts are as captured; both public environments reset, so the evidence files are the source of truth.</div>
+</section>
+
+<h2 class="page">Part 1 - Product understanding</h2>
+
+<h3>1.1 Product brief</h3>
+<p>Shady Meadows B&amp;B is a small hotel booking product with two surfaces. The public site markets the guest house, lets a visitor check availability and book a room with name, email and phone, and offers a contact form. The admin area is a password-protected back office where the owner sees bookings and messages, marks messages as read or deletes them, and can manage rooms and branding. The product is backed by a small HTTP API (<code>/ui-api/*</code>); the browser is one client of that API, not the only possible one.</p>
+
+<table>
+  <thead><tr><th>User</th><th>Main goal</th><th>What "good" looks like</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Leisure guest</strong></td><td>Find a room for specific dates at a clear price and receive a trustworthy confirmation.</td><td>Availability is accurate, the total is unambiguous (nights + fees), the booking is visible to the owner, no surprise charge.</td></tr>
+    <tr><td><strong>Business / short-notice guest</strong></td><td>Book quickly, often close to the stay, and be sure the room is held.</td><td>Fast path on mobile, clear errors, no silent failure, confirmation the owner can act on.</td></tr>
+    <tr><td><strong>Owner / manager (admin)</strong></td><td>See today's bookings and enquiries, avoid overbooking, respond to guests.</td><td>One list of truth, unread counts that match the list, ability to open/delete a message, no orphan records.</td></tr>
+    <tr><td><strong>Owner on mobile</strong></td><td>Triage a message or check a booking while away from the desk.</td><td>Readable list/detail, working navigation, no horizontal scrolling.</td></tr>
+  </tbody>
+</table>
+
+<h3>1.2 Core flows</h3>
+<ul>
+  <li><strong>Browse:</strong> home &rarr; room cards &rarr; room detail &rarr; room features, policies and price.</li>
+  <li><strong>Check availability and book:</strong> choose check-in/check-out &rarr; open the reservation &rarr; open "Book This Room" &rarr; enter guest details &rarr; POST <code>/ui-api/booking</code> &rarr; confirmation or error.</li>
+  <li><strong>Contact:</strong> home contact form &rarr; POST <code>/ui-api/message</code> &rarr; success message &rarr; message appears in admin.</li>
+  <li><strong>Admin:</strong> <code>/admin</code> login &rarr; messages list/detail (read, delete) and bookings list; a new booking also creates a "You have a new booking!" message.</li>
+</ul>
+
+<h3>1.3 Top 5 business risks, ranked</h3>
+<ol>
+  <li><strong>Overbooking / double booking.</strong> Availability is the core promise. Two confirmed guests for one room means a refund, a relocation and reputational damage. The data already contains an overlap (room 1, bookings 1 and 2), and the API does not check room existence.</li>
+  <li><strong>Wrong money.</strong> Negative totals, a double capture and an over-capture are direct financial and legal risk (chargebacks, reconciliation). The product also shows a price before it knows the booking can succeed.</li>
+  <li><strong>Lost booking or message.</strong> If the confirmation is not visible to the owner, the guest arrives without a room. The public &rarr; admin path is therefore a high-value integration area, not just a UI detail.</li>
+  <li><strong>Invalid dates and prices shown to guests.</strong> "NaN", "-1 nights" and "-£60" destroy trust and create support load even when no booking is created.</li>
+  <li><strong>Admin access and guest data.</strong> The admin area exposes names, phone numbers and emails; a weak session or an unintended public API write path is a PII and integrity risk.</li>
+</ol>
+
+<h3>1.4 Assumptions and questions for the product owner</h3>
+<ul>
+  <li><strong>Assumptions:</strong> a checkout frees the room that day; prices are per night plus fixed cleaning/service fees in GBP; the admin is single-role; there is no real payment gateway or email delivery in this practice product; the shared data resets.</li>
+  <li><strong>Questions:</strong> Is overbooking ever allowed (e.g. walk to a partner hotel)? What is the source of truth for availability room, date or channel? Should past dates be blocked at search, at booking, or both? Should the admin badge count unread or all messages? Is Basic auth on the API intentional? What is the retention policy for guest data? Should a room with future bookings be deletable?</li>
+</ul>
+
+<h2 class="page">Part 2 - Exploratory testing</h2>
+<p>Three sessions of 45-60 minutes. I used boundary/state-based thinking and SFDIPOT (structure, function, data, interfaces, platform, operations, time) plus a "follow the money/data" tour. Screenshots, page text and XHR captures are in <code>evidence/ui/</code> and <code>evidence/network/</code>.</p>
+
+<h3>Session 1 - Public booking and date boundaries (55 min)</h3>
+<table>
+  <tr><td style="width:18%"><strong>Charter</strong></td><td>Explore date boundaries and availability states on the public reservation flow, on desktop and a 375px viewport.</td></tr>
+  <tr><td><strong>Heuristic</strong></td><td>Boundary and state-based thinking, focused on SFDIPOT time/data.</td></tr>
+  <tr><td><strong>Tried</strong></td><td>Valid future stay; past dates; same-day; checkout before check-in; invalid date string; missing query parameters; unavailable dates; mobile home and menu.</td></tr>
+  <tr><td><strong>Saw / surprised</strong></td><td>A valid future stay priced correctly (£100 x 2 + £25 + £15 = £240). Past dates were accepted and confirmed (201). Same-day showed a £40 total for zero nights and then a full-page "This page couldn't load". Reversed dates showed "-1 nights" and a -£60 total. <code>not-a-date</code> rendered £NaN. Empty fields exposed seven raw backend messages, including duplicates and contradictory ranges. The availability calendar rendered 2026-12-04/05 as unavailable while the page still allowed the past booking.</td></tr>
+  <tr><td><strong>Raised</strong></td><td>BUG-01, BUG-02, BUG-03, BUG-04. Questions: is the total computed only in the browser? Why is there no server-side date check? Which component owns availability?</td></tr>
+  <tr><td><strong>Covered / skipped</strong></td><td>Covered room 1 desktop + mobile, all date classes. Skipped multi-room bookings, payments, cancellation, time zones and accessibility tooling (covered separately).</td></tr>
+</table>
+
+<h3>Session 2 - Admin area and public/admin interaction (50 min)</h3>
+<table>
+  <tr><td style="width:18%"><strong>Charter</strong></td><td>Explore admin messages and bookings, and how public actions appear in the admin area.</td></tr>
+  <tr><td><strong>Heuristic</strong></td><td>Tours: money, data, CRUD; plus state transitions (unread &rarr; read, created &rarr; deleted).</td></tr>
+  <tr><td><strong>Tried</strong></td><td>Admin login; messages list; open a message; mark read; delete; bookings list; submit a contact form as a guest; create a booking; re-check the message badge and list; compare the API response with the screen.</td></tr>
+  <tr><td><strong>Saw / surprised</strong></td><td>Each booking creates an admin message ("You have a new booking!"). The message list returned four unread messages (<code>read:false</code>) while the navigation badge read "Messages 3". Other testers' data ("ttt ttt") was visible, which is expected on a shared environment but makes count assertions fragile. Message detail exposed phone and email. Delete returned 200 and the message disappeared.</td></tr>
+  <tr><td><strong>Raised</strong></td><td>BUG-13 (unread badge). Questions: does the badge count unread or all? Should booking notifications and contact messages share one inbox? Is there an audit trail for deletes?</td></tr>
+  <tr><td><strong>Covered / skipped</strong></td><td>Covered messages and bookings. Skipped room/branding/report CRUD to keep the session time-boxed; those are listed as follow-up automation.</td></tr>
+</table>
+
+<h3>Session 3 - DevTools: the browser and its own API (55 min)</h3>
+<table>
+  <tr><td style="width:18%"><strong>Charter</strong></td><td>Capture the booking request the website sends, replay it and vary it, and compare what the screen shows with what the API returns.</td></tr>
+  <tr><td><strong>Heuristic</strong></td><td>"Follow the data" plus SFDIPOT interfaces; request/response diffing.</td></tr>
+  <tr><td><strong>Tried</strong></td><td>Captured <code>POST /ui-api/booking</code> from the reservation form. Replayed with roomid 9999, without roomid, with past dates, same-day and an invalid date string. Compared the confirmation page, the API response and the admin list.</td></tr>
+  <tr><td><strong>Saw / surprised</strong></td><td>roomid 9999 was accepted with 201 and echoed back; no room 9999 exists in <code>GET /ui-api/room</code>. Missing roomid was correctly rejected with 400 "must be greater than or equal to 1". Past dates were accepted (201). Same-day returned 409 with only "Failed to create booking". The API response does not echo the price/fees the UI showed, so the confirmation cannot be reconciled from the response alone.</td></tr>
+  <tr><td><strong>Raised</strong></td><td>BUG-08 and the UI/API comparison in Part 4. Questions: where is room existence validated? Why does the API accept a room the UI cannot offer? Which service computes the price?</td></tr>
+  <tr><td><strong>Covered / skipped</strong></td><td>Covered <code>/ui-api/booking</code>. Skipped room/report/branding endpoints and concurrency/race testing.</td></tr>
+</table>
+
+<h2 class="page">Part 3 - Test case design</h2>
+<p>The spreadsheet <code>test-cases/test-cases.csv</code> contains 35 cases with ID, area, title, preconditions, steps, test data, expected result, priority (P0-P3), type (positive/negative/edge), layer and an automation flag with a reason. The layer mix matches the brief: UI 5, UX 5, Functional 12, Negative/Edge 7, Integration 3, Non-functional 3.</p>
+
+<h3>3.1 Eight cases I would automate first</h3>
+<table>
+  <thead><tr><th>ID</th><th>Area</th><th>Why this one first</th></tr></thead>
+  <tbody>
+    <tr><td>TC-011</td><td>Booking</td><td>Happy path: proves the core revenue journey and gives a clean test for cleanup and admin visibility.</td></tr>
+    <tr><td>TC-013</td><td>Booking</td><td>Past dates: a high-risk rule that is currently broken, cheap to assert and stable to automate.</td></tr>
+    <tr><td>TC-014</td><td>Booking</td><td>Reversed dates: same boundary family, catches negative money before a guest sees it.</td></tr>
+    <tr><td>TC-015</td><td>Booking</td><td>Same-day/zero-night: a distinct state that already produces a generic 409; guards the fix.</td></tr>
+    <tr><td>TC-023</td><td>Booking</td><td>Invalid date string: the NaN price is a visible, deterministic defect; ideal for a regression check.</td></tr>
+    <tr><td>TC-027</td><td>Booking</td><td>Double-click "Reserve Now": catches duplicate submission/duplicate booking risk, which the data shows is real.</td></tr>
+    <tr><td>TC-030</td><td>Integration</td><td>Read-back: confirmation must match <code>POST /ui-api/booking</code>; catches UI/API drift.</td></tr>
+    <tr><td>TC-032</td><td>Integration</td><td>Nonexistent room: the most serious UI/API disagreement found; a one-request regression test.</td></tr>
+  </tbody>
+</table>
+<p class="note">In the bonus I automated six of these (TC-011, TC-013, TC-014, TC-015, TC-023, TC-032) plus a Restful-booker lifecycle and an unauthenticated-write test. TC-027 and TC-030 are the next two; they are already specified in the CSV.</p>
+
+<h2 class="page">Part 4 - API testing</h2>
+
+<h3>4.1 Collection and chained flow</h3>
+<p><code>api/collection.json</code> has 42 requests in five folders: Auth, Read/health, Booking lifecycle, Negative/edge/validation, and Product API comparison. The exported environment has blank passwords and no tokens. A full Newman run executed all 42 requests and 92 assertions with 0 failures in 26.8 s (average 323 ms; raw output <code>evidence/api/newman-run.txt</code>).</p>
+<table>
+  <thead><tr><th>#</th><th>Request</th><th>Key assertions</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>POST /auth</code> with demo credentials</td><td>200, JSON, non-empty token, under 3 s; token saved to the environment</td></tr>
+    <tr><td>2</td><td><code>POST /booking</code></td><td>200, numeric bookingid, payload echoed, JSON, under 3 s</td></tr>
+    <tr><td>3</td><td><code>GET /booking/{{bookingId}}</code></td><td>200 and every created field matches</td></tr>
+    <tr><td>4</td><td><code>PUT /booking/{{bookingId}}</code></td><td>200, lastname and totalprice updated</td></tr>
+    <tr><td>5</td><td><code>GET</code> read-back</td><td>200, PUT values persisted</td></tr>
+    <tr><td>6</td><td><code>PATCH /booking/{{bookingId}}</code></td><td>200, only additionalneeds changes; other fields intact</td></tr>
+    <tr><td>7</td><td><code>GET</code> read-back</td><td>200, patched value persisted</td></tr>
+    <tr><td>8</td><td><code>DELETE /booking/{{bookingId}}</code></td><td>201 (as documented), under 3 s</td></tr>
+    <tr><td>9</td><td><code>GET /booking/{{bookingId}}</code></td><td>404, booking is gone</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 Authentication - what I checked</h3>
+<table>
+  <thead><tr><th>Case</th><th>Observed</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Valid credentials</td><td><code>POST /auth</code> &rarr; 200 <code>{"token":"..."}</code></td><td><code>evidence/api/auth-valid.json</code></td></tr>
+    <tr><td>Wrong password</td><td>200 <code>{"reason":"Bad credentials"}</code>, no token (see BUG-12)</td><td><code>evidence/api/auth-invalid.json</code></td></tr>
+    <tr><td>Missing username/password</td><td>200 <code>{"reason":"Bad credentials"}</code>, no token</td><td><code>evidence/api/auth-missing-fields.json</code></td></tr>
+    <tr><td>Write with no token</td><td>PUT/PATCH/DELETE &rarr; 403 Forbidden</td><td><code>evidence/api/booking-update-noauth.json</code>, <code>booking-patch-noauth.json</code>, <code>booking-delete-noauth.json</code></td></tr>
+    <tr><td>Token in Cookie header</td><td>PUT/PATCH &rarr; 200; DELETE &rarr; 201</td><td><code>booking-update-token.json</code>, <code>booking-patch-token.json</code>, <code>booking-delete-token.json</code></td></tr>
+    <tr><td>Basic auth <code>admin:password123</code></td><td>PUT &rarr; 200; DELETE &rarr; 201 (undocumented but accepted)</td><td><code>booking-update-basic.json</code>, <code>booking-delete-basic-auth.json</code></td></tr>
+    <tr><td>Token on public reads/create</td><td>Not required: GET and POST /booking succeed without credentials; the token has no effect there</td><td><code>booking-create-valid.json</code>, <code>booking-get-valid.json</code></td></tr>
+    <tr><td>Wrong endpoint</td><td><code>POST /booking/1</code> &rarr; 404, not 405</td><td><code>evidence/api/booking-method-not-allowed.json</code></td></tr>
+  </tbody>
+</table>
+
+<h3>4.3 Three differences between the API and its documentation</h3>
+<table>
+  <thead><tr><th>#</th><th>Documentation says</th><th>API does</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>D1</td><td>Filter <code>checkout</code>: "Return bookings that have a checkout date <strong>greater than or equal to</strong> the set checkout date."</td><td>Returns bookings with checkout <strong>less than or equal to</strong> the value. For <code>?checkout=2026-12-26</code>, booking 136 (checkout 2026-12-21) was returned and booking 145 (checkout 2026-12-28) was not; <code>?checkout=2026-12-20</code> returned <code>[]</code>.</td><td><code>evidence/api/_summary_checkout_filter.json</code></td></tr>
+    <tr><td>D2</td><td>CreateToken only documents a 200 response with a <code>token</code>.</td><td>A wrong or missing password returns HTTP 200 with <code>{"reason":"Bad credentials"}</code> and no token. A client that trusts the status code treats a failed login as success.</td><td><code>auth-invalid.json</code>, <code>auth-missing-fields.json</code></td></tr>
+    <tr><td>D3</td><td>Dates are documented as date values in CCYY-MM-DD format.</td><td><code>checkin:"not-a-date"</code> is accepted with 200 and stored as <code>0NaN-aN-aN</code>.</td><td><code>evidence/api/booking-create-invalid-date.json</code></td></tr>
+  </tbody>
+</table>
+
+<h3>4.4 Website vs its own API</h3>
+<p>I booked room 1 in the browser, captured the real <code>POST /ui-api/booking</code> payload, and replayed it in Postman. I then varied one field at a time.</p>
+<pre>Captured from the browser (valid room):
+POST /ui-api/booking
+{"bookingdates":{"checkin":"2026-12-20","checkout":"2026-12-22"},"depositpaid":false,
+ "email":"qa.api.probe@example.com","firstname":"QA Api","lastname":"Probe",
+ "phone":"07000000099","roomid":1}                         -> 201 Created
+
+Variation - room that the UI cannot offer:
+same body, "roomid":9999                                  -> 201 Created
+{"bookingdates":{...},"bookingid":5,"depositpaid":false,
+ "firstname":"QA Api","lastname":"Probe","roomid":9999}
+
+Variation - remove roomid:
+same body without roomid                                  -> 400 Bad Request
+{"errors":["must be greater than or equal to 1"]}</pre>
+<p><strong>What the API accepts that the website does not allow:</strong> a booking for a nonexistent room. The UI only offers rooms returned by <code>GET /ui-api/room</code>; the write endpoint never checks that the room exists. The result is an orphan booking that the public site cannot show correctly and the owner cannot reconcile. The product API also accepts past dates (201) and produces a generic 409 for a same-day stay. This is BUG-08 and is the clearest UI/API disagreement I found.</p>
+<p class="note">A note on shared-environment reliability: one probe run received 403 on cleanup after the environment reset and changed booking ids. I did not report that as a product defect. The collection now captures the admin token from the login response and sends it explicitly, and a full 42-request run completed with 0 failures.</p>
+
+<h2 class="page">Part 5 - SQL data verification</h2>
+<p>The full runnable file is <code>sql/queries.sql</code> (fixture + required queries + 20 audit queries + explanations). Results were produced on PostgreSQL 17 via PGlite; every output is in <code>evidence/sql/</code>. The fixture treats 2026-03-01 00:00 as "now".</p>
+
+<h3>5.1 Required query results</h3>
+<table>
+  <thead><tr><th>Q1 - room</th><th>Confirmed bookings</th><th>Total booked value</th><th>Q4 - nights in March</th></tr></thead>
+  <tbody>
+    <tr><td>1 / 101 / Single</td><td>2</td><td>17,500</td><td>7</td></tr>
+    <tr><td>2 / 102 / Double</td><td>3</td><td>28,000</td><td>3</td></tr>
+    <tr><td>3 / 103 / Twin</td><td>1</td><td>3,800</td><td>0</td></tr>
+    <tr><td>4 / 201 / Family</td><td>2</td><td>40,500</td><td>3</td></tr>
+    <tr><td>5 / 202 / Suite</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>6 / 101 / Double</td><td>1</td><td>4,000</td><td>1</td></tr>
+    <tr><td>7 / 203 / Single</td><td>0</td><td>0</td><td>0</td></tr>
+  </tbody>
+</table>
+<p><strong>Q2 - guests with more than one booking:</strong> Rahul Verma (id 1, 2 bookings), Meera Nair (id 2, 2), Daniel Joseph (id 6, 2).</p>
+<p><strong>Q3 - rooms free for every night 2026-03-12 to the morning of 2026-03-14:</strong> rooms 2, 3, 4, 5, 7. Room 1 is excluded by booking 2 (checkout 2026-03-15); room 6 is excluded by booking 11.</p>
+<p class="note">Q4 uses half-open intervals: nights from check-in up to (not including) check-out, clipped to March. That is why the zero-night and reversed bookings contribute 0, not negative nights.</p>
+
+<h3>5.2 Data audit - 20 problems</h3>
+<p class="small">Full query text and output for each row is in <code>sql/queries.sql</code> and <code>evidence/sql/A*.json</code>. "Prevented by" is the database check I would add.</p>
+<table>
+  <thead><tr><th>ID</th><th>Finding (as captured)</th><th>Likely application bug</th><th>Prevented by</th></tr></thead>
+  <tbody>
+    <tr><td>A1</td><td>Guests 1 and 4 are the same identity: Rahul Verma, phone 9800000001, emails differ only by case (ids 1, 4).</td><td>Case-sensitive duplicate detection; no normalisation on create.</td><td>Unique index on <code>lower(email)</code>; normalise email/phone on write.</td></tr>
+    <tr><td>A2</td><td>Guest 5 email <code>fatima.khanexample.com</code> has no @.</td><td>No server-side email validation.</td><td><code>CHECK (email ~ '^[^@]+@[^@]+\.[^@]+$')</code>.</td></tr>
+    <tr><td>A3</td><td>Guest 3 (Arjun Mehta) has a NULL phone.</td><td>Phone treated as optional on create.</td><td><code>CHECK (phone IS NOT NULL AND length(phone) &gt;= 7)</code>.</td></tr>
+    <tr><td>A4</td><td>Room number 101 appears twice (room 1 Single, room 6 Double).</td><td>Room number not unique; create form allows a duplicate.</td><td><code>UNIQUE (room_number)</code>.</td></tr>
+    <tr><td>A5</td><td>Room 5 has NULL price; room 7 has price 0.</td><td>Price optional and no lower bound.</td><td><code>CHECK (price_per_night IS NOT NULL AND price_per_night &gt; 0)</code>.</td></tr>
+    <tr><td>A6</td><td>Confirmed bookings 1 and 2 overlap on room 1 (3/10-3/14 and 3/12-3/15).</td><td>Availability check is not atomic or is bypassed by direct writes.</td><td>Exclusion constraint on room_id + daterange for confirmed rows; transaction/lock in the booking service.</td></tr>
+    <tr><td>A7</td><td>Booking 3 has checkout before check-in (-2 nights); booking 4 is zero nights.</td><td>No interval validation in the booking writer.</td><td><code>CHECK (checkout &gt; checkin)</code>.</td></tr>
+    <tr><td>A8</td><td>Booking 6 references room 9 (missing); booking 7 references guest 42 (missing).</td><td>Orphan writes, no foreign keys or no existence check.</td><td><code>FOREIGN KEY (room_id) REFERENCES rooms(id)</code>; same for guest_id.</td></tr>
+    <tr><td>A9</td><td>Booking 8 status is "Confirmed" while nine rows are "confirmed".</td><td>Free-text status; casing not normalised.</td><td><code>CHECK (status IN ('confirmed','cancelled','pending'))</code> or an enum/lookup table.</td></tr>
+    <tr><td>A10</td><td>Booking 2 has two captured 7,500 payments (ids 2 and 3) at the same second.</td><td>Double submit/retry without idempotency; no unique payment per booking.</td><td>Unique partial index on <code>(booking_id)</code> where <code>status='captured'</code>; idempotency key.</td></tr>
+    <tr><td>A11</td><td>Payment 7 references booking 15, which does not exist.</td><td>Payment written before/without a booking, or booking later deleted.</td><td>FK <code>payments.booking_id &gt; bookings.id</code>; restrict delete.</td></tr>
+    <tr><td>A12</td><td>Captured total differs from totalprice: booking 2 15,000 vs 7,500; booking 8 25,000 vs 21,000; booking 11 0 vs 4,000.</td><td>Amount is copied/retried independently of the booking total.</td><td>Derive payment amount from booking inside one transaction; reconcile check.</td></tr>
+    <tr><td>A13</td><td>Five confirmed bookings have no captured payment (3, 4, 7, 10, 11).</td><td>Status can be set without a successful payment.</td><td>State-machine constraint or service check: confirmed requires a captured payment.</td></tr>
+    <tr><td>A14</td><td>Cancelled booking 9 still has a captured 7,600 payment.</td><td>Cancellation does not refund/reverse the payment.</td><td>Require a refund/reversal record for cancelled bookings; trigger or service rule.</td></tr>
+    <tr><td>A15</td><td>Booking 6 was created 2026-02-15 08:45 but payment 9 was paid at 08:40.</td><td>Payment accepted before the booking exists (async/race).</td><td>FK plus transaction ordering; reject payment before booking.</td></tr>
+    <tr><td>A16</td><td>Booking 5 was created 2026-02-20, after its 2026-02-10 check-in.</td><td>No rule against back-dated creation.</td><td><code>CHECK (created_at::date &lt;= checkin)</code> if the business wants it.</td></tr>
+    <tr><td>A17</td><td>Guest 8 was created 2026-02-25, after booking 9 was created 2026-02-22.</td><td>Booking accepted a guest that did not yet exist (or dates are wrong).</td><td>FK plus ordering check in the service.</td></tr>
+    <tr><td>A18</td><td>Message 3 references guest 99, who does not exist.</td><td>No FK on messages.guest_id.</td><td>FK to guests; nullable only for anonymous enquiries.</td></tr>
+    <tr><td>A19</td><td>totalprice does not match nights x room rate: booking 3 -8,000 expected vs 8,000; booking 4 0 vs 3,800; booking 8 19,500 vs 21,000.</td><td>Price is trusted from the client or calculated with a stale rate.</td><td>Calculate server-side from room rate and dates; store the rate used.</td></tr>
+    <tr><td>A20</td><td>Bookings 7 and 11 have depositpaid = TRUE but no captured payment.</td><td>Flag set independently of payment state.</td><td>Derive <code>depositpaid</code> from payments, or enforce a state machine.</td></tr>
+  </tbody>
+</table>
+
+<h3>5.3 Data to API - would Restful-booker let me create the same problem?</h3>
+<p><strong>Problem 1: past check-in (A7/A16).</strong> Yes. The API accepts a booking whose check-in is already in the past.</p>
+<pre>POST /booking
+{"firstname":"QAProbePast","lastname":"Assessment","totalprice":240,"depositpaid":true,
+ "bookingdates":{"checkin":"2026-11-01","checkout":"2026-11-03"}}
+-> 200 {"bookingid":4636,"booking":{... "checkin":"2026-11-01" ...}}</pre>
+<p><strong>Problem 2: invalid money / negative total (A19).</strong> Yes. The API accepts a negative totalprice without complaint.</p>
+<pre>POST /booking
+{"firstname":"QAProbeNegPrice","lastname":"Assessment","totalprice":-500,"depositpaid":true,
+ "bookingdates":{"checkin":"2026-12-20","checkout":"2026-12-22"}}
+-> 200 {"bookingid":4647,"booking":{... "totalprice":-500 ...}}</pre>
+<p>The same test also reproduces reversed dates and the invalid date <code>0NaN-aN-aN</code>. The API has no room/availability model, so the overlap problem (A6) cannot be reproduced there; that is a product-data gap, not an API check. The conclusion is that both systems trust the client for date and money invariants.</p>
+
+<h3>5.4 Most serious data bug - full report</h3>
+<div class="bug">
+  <h3>BUG-09 - Booking 2 is captured twice; guest is charged 15,000 for a 7,500 stay</h3>
+  <p><span class="tag">Data integrity</span><span class="tag">Payment</span><span class="sev critical">Critical severity</span> <span class="sev critical">P0 priority</span></p>
+  <p><strong>Environment:</strong> supplied PostgreSQL fixture, "now" 2026-03-01 00:00; PostgreSQL 17.</p>
+  <p><strong>Steps:</strong> run <code>A10_duplicate_payments</code> and <code>A12_payment_total_mismatch</code> from <code>sql/queries.sql</code>.</p>
+  <pre>A10: booking_id=2 | amount=7500 | status=captured | payment_ids=[2,3] | rows=2
+A12: booking_id=2 | totalprice=7500 | captured_total=15000 | payment_rows=2</pre>
+  <p><strong>Actual:</strong> two captured charge rows of 7,500 for the same booking, same timestamp (2026-02-03 11:31). <strong>Expected:</strong> exactly one captured charge per booking, equal to the booking total. A guest must never be charged twice. <em>Source:</em> payment idempotency and the booking total are business invariants; a duplicate submit must not create a second capture.</p>
+  <p><strong>Why P0:</strong> direct financial loss and chargeback risk; the guest can see two charges. <strong>Likely cause:</strong> a retry or double submit reaches the payment writer without an idempotency key; the database has no uniqueness rule for captured payments.</p>
+  <p><strong>Prevention:</strong> unique partial index on <code>payments(booking_id)</code> where <code>status='captured'</code>; payment intent/idempotency key on the API; write payment and booking total in one transaction; reconcile nightly and alert on captured_total &ne; totalprice.</p>
+  <p class="note">Evidence: <code>evidence/sql/A10_duplicate_payments.json</code>, <code>A12_payment_total_mismatch.json</code>.</p>
+</div>
+
+<h2 class="page">Part 6 - Bug reports</h2>
+<p class="small"><strong>Severity</strong> = impact on guest/business; <strong>priority</strong> = order to fix. Environments: <strong>E1</strong> product on Chromium 159 / Windows 11 / 1440x900, 2026-12-04-05 IST; <strong>E2</strong> Restful-booker via curl/Postman/Newman, 2026-12-05 UTC; <strong>E3</strong> PostgreSQL 17 fixture. All test data is made up.</p>
+
+<div class="bug">
+<h3>BUG-01 - Past check-in dates are accepted and confirmed</h3>
+<p><span class="tag">Functional</span><span class="tag">Website</span><span class="sev high">High severity</span> <span class="sev high">P1 priority</span></p>
+<p><strong>Environment:</strong> E1. <strong>Steps:</strong> open <code>/reservation/1?checkin=2026-11-01&amp;checkout=2026-11-03</code> (before the 2026-12-05 test date); click "Book This Room"; enter QA data; "Reserve Now".</p>
+<p><strong>Actual:</strong> the form opens, the price is shown, the POST returns 201 and the page says "Booking Confirmed" for 2026-11-01 to 2026-11-03; the booking appears in admin (id 5 in the capture). <strong>Expected:</strong> past dates blocked at availability and again at the write endpoint with a 4xx and a clear message. <em>Source:</em> a past stay is not a valid hotel booking; the availability calendar already knows the dates are unavailable.</p>
+<p><strong>Why P1:</strong> impossible inventory, bad revenue and a confusing admin list; any client can create it. <strong>Evidence:</strong> <code>evidence/network/booking-past-dates.json</code>, <code>evidence/ui/booking-past-dates.png</code>, <code>evidence/network/ui-api-probes.json</code>.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-02 - Checkout before check-in shows a negative total and allows submission</h3>
+<p><span class="tag">Functional</span><span class="tag">UX</span><span class="tag">Website</span><span class="sev high">High severity</span> <span class="sev high">P1 priority</span></p>
+<p><strong>Environment:</strong> E1. <strong>Steps:</strong> open <code>/reservation/1?checkin=2026-12-15&amp;checkout=2026-12-14</code>; open the booking form; observe the summary; submit valid guest data.</p>
+<p><strong>Actual:</strong> "£100 x -1 nights", "£-100", total "£-60"; "Reserve Now" is enabled; the POST returns 409 <code>{"error":"Failed to create booking"}</code>. <strong>Expected:</strong> the date range is rejected before pricing; no negative total; a specific "Check-out must be after check-in" message. <em>Source:</em> basic interval arithmetic and payment sanity; a negative price is never a valid quote.</p>
+<p><strong>Why P1:</strong> financial display bug visible to a guest; the generic 409 hides the cause. <strong>Evidence:</strong> <code>evidence/ui/reservation-checkout-before-checkin.png</code>, <code>evidence/network/booking-checkout-before-checkin.json</code>.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-03 - Same-day booking shows a £40 price for zero nights, then a generic error page</h3>
+<p><span class="tag">UX</span><span class="tag">Functional</span><span class="tag">Website</span><span class="sev medium">Medium severity</span> <span class="sev medium">P2 priority</span></p>
+<p><strong>Environment:</strong> E1. <strong>Steps:</strong> open <code>/reservation/1?checkin=2026-12-20&amp;checkout=2026-12-20</code>; open the form; submit valid guest data.</p>
+<p><strong>Actual:</strong> price summary is "£100 x 0 nights = £0 + £25 + £15 = £40"; Reserve is enabled; the POST returns 409 and the page becomes "This page couldn't load / Reload / Back". <strong>Expected:</strong> a zero-night stay is blocked with a field-level message; no price is quoted for an impossible stay; no full-page crash. <em>Source:</em> a stay needs at least one night; the brief expects booking-rule validation.</p>
+<p><strong>Why P2:</strong> the booking is not created, but the guest sees a price and a dead end. <strong>Evidence:</strong> <code>evidence/ui/reservation-same-day.png</code>, <code>evidence/ui/booking-validation-cases.json</code> (same-day entry), <code>evidence/network/booking-same-day.json</code>.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-04 - Invalid date string renders "NaN" pricing</h3>
+<p><span class="tag">UX</span><span class="tag">Functional</span><span class="tag">Website</span><span class="sev medium">Medium severity</span> <span class="sev medium">P2 priority</span></p>
+<p><strong>Environment:</strong> E1. <strong>Steps:</strong> open <code>/reservation/1?checkin=not-a-date&amp;checkout=2026-12-20</code>; open the form; submit.</p>
+<p><strong>Actual:</strong> "£100 x NaN nights", "£NaN", total "£NaN"; the POST returns 400 <code>{"errors":["Failed to create booking"]}</code>. <strong>Expected:</strong> the page rejects the invalid date before rendering a price and names the field; the API returns a field-level date error. <em>Source:</em> the documented date format and normal form validation.</p>
+<p><strong>Why P2:</strong> visible broken state and a confusing generic error; also an easy regression test. <strong>Evidence:</strong> <code>evidence/ui/reservation-invalid-date-string.png</code>, <code>evidence/network/booking-invalid-date-string.json</code>.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-05 - Room images share the wrong alt text; date inputs and message textarea have no labels</h3>
+<p><span class="tag">Accessibility</span><span class="tag">Website</span><span class="sev medium">Medium severity</span> <span class="sev medium">P2 priority</span></p>
+<p><strong>Environment:</strong> E1, home page and reservation page. <strong>Steps:</strong> inspect the images and form controls; run a screen-reader or accessibility tree check.</p>
+<p><strong>Actual:</strong> the three room cards use <code>alt="Single Room"</code> for room1.jpg, room2.jpg and room3.jpg even though the rooms are Single, Double and Suite. The two availability date inputs and the <code>#description</code> textarea have no label, aria-label or aria-labelledby. <strong>Expected:</strong> alt text that identifies each room; every input has a programmatic label. <em>Source:</em> WCAG 2.2 1.1.1 (non-text content), 1.3.1 (info and relationships), 3.3.2 (labels or instructions).</p>
+<p><strong>Why P2:</strong> screen-reader users cannot tell the rooms apart or know what the date/message fields are; it is cheap to fix. <strong>Evidence:</strong> <code>evidence/ui/home-desktop.json</code> (images/inputs arrays), <code>evidence/ui/home-desktop.png</code>.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-06 - Restful-booker accepts invalid dates and negative money</h3>
+<p><span class="tag">API</span><span class="tag">Functional</span><span class="sev high">High severity</span> <span class="sev high">P1 priority</span></p>
+<p><strong>Environment:</strong> E2. <strong>Steps:</strong> POST <code>/booking</code> with (a) past dates, (b) checkout before check-in, (c) check-in = check-out, (d) <code>checkin:"not-a-date"</code>, (e) <code>totalprice:-500</code>.</p>
+<p><strong>Actual:</strong> all five return 200 and store the bad value; (d) returns <code>"checkin":"0NaN-aN-aN"</code>. <strong>Expected:</strong> 400 with field errors; dates in CCYY-MM-DD; checkout after check-in; totalprice &ge; 0. <em>Source:</em> the documented date format and normal booking invariants.</p>
+<p><strong>Why P1:</strong> one root cause (no server-side validation) produces five bad states; downstream consumers cannot trust the data. <strong>Evidence:</strong> <code>evidence/api/_summary.md</code> and <code>booking-create-past-dates.json</code>, <code>booking-create-checkout-before.json</code>, <code>booking-create-same-day.json</code>, <code>booking-create-invalid-date.json</code>, <code>booking-create-negative-price.json</code>.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-07 - Missing firstname returns HTTP 500 instead of a validation error</h3>
+<p><span class="tag">API</span><span class="tag">Functional</span><span class="sev medium">Medium severity</span> <span class="sev medium">P2 priority</span></p>
+<p><strong>Environment:</strong> E2. <strong>Steps:</strong> POST <code>/booking</code> with lastname, totalprice, depositpaid and dates but no firstname.</p>
+<p><strong>Actual:</strong> 500 Internal Server Error, plain text, no field name. <strong>Expected:</strong> 400 with a message naming <code>firstname</code>; a missing client field is not a server fault. <em>Source:</em> input validation and HTTP semantics (5xx = server failed).</p>
+<p><strong>Why P2:</strong> hides the real cause from clients and monitoring; a 500 can page on-call. <strong>Evidence:</strong> <code>evidence/api/booking-create-missing-field.json</code>.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-08 - Product API accepts a booking for a nonexistent room (orphan record)</h3>
+<p><span class="tag">Integration</span><span class="tag">Non-obvious</span><span class="tag">Data risk</span><span class="sev high">High severity</span> <span class="sev high">P1 priority</span></p>
+<p><strong>Environment:</strong> E1, authenticated admin session for cleanup. <strong>Steps:</strong> capture the browser's <code>POST /ui-api/booking</code>; replay it with <code>roomid:9999</code> (no such room in <code>GET /ui-api/room</code>); then replay without roomid.</p>
+<p><strong>Actual:</strong> roomid 9999 returns 201 and echoes <code>"roomid":9999</code>, creating booking id 5; missing roomid returns 400 "must be greater than or equal to 1". <strong>Expected:</strong> a nonexistent room is rejected with 400/404 and no booking. <em>Source:</em> referential integrity and UI/API agreement; the UI can only offer rooms it knows.</p>
+<p><strong>Why P1:</strong> any client can inject bookings the public site cannot render; it corrupts availability/reporting and is the clearest sign that validation is only in the UI. <strong>Evidence:</strong> <code>evidence/network/ui-api-probes.json</code>, <code>evidence/network/home-xhr.json</code>, Part 4.4.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-09 - Booking 2 is captured twice (15,000 against a 7,500 total)</h3>
+<p><span class="tag">Data</span><span class="tag">Payment</span><span class="sev critical">Critical severity</span> <span class="sev critical">P0 priority</span></p>
+<p><strong>Environment:</strong> E3. <strong>Steps:</strong> run A10 and A12 from <code>sql/queries.sql</code>.</p>
+<p><strong>Actual:</strong> two captured 7,500 payments (ids 2, 3) at 2026-02-03 11:31; captured total 15,000 vs totalprice 7,500. <strong>Expected:</strong> one captured payment per booking, equal to the total. <em>Source:</em> payment idempotency; no guest should be double-charged.</p>
+<p><strong>Why P0:</strong> direct financial loss/chargeback. <strong>Evidence:</strong> <code>evidence/sql/A10_duplicate_payments.json</code>, <code>A12_payment_total_mismatch.json</code>; full report in Part 5.4.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-10 - Two confirmed bookings overlap on room 1</h3>
+<p><span class="tag">Data</span><span class="tag">Availability</span><span class="sev critical">Critical severity</span> <span class="sev critical">P0 priority</span></p>
+<p><strong>Environment:</strong> E3. <strong>Steps:</strong> run A6 and Q3 from <code>sql/queries.sql</code>.</p>
+<p><strong>Actual:</strong> booking 1 (2026-03-10 to 2026-03-14) and booking 2 (2026-03-12 to 2026-03-15) are both confirmed on room 1; Q3 correctly excludes room 1 for 2026-03-12 to 2026-03-14. <strong>Expected:</strong> no overlapping confirmed bookings for a room; the second booking should be rejected or waitlisted. <em>Source:</em> the core hotel availability rule.</p>
+<p><strong>Why P0:</strong> two guests can arrive for one room; relocation/refund and reputation damage. <strong>Evidence:</strong> <code>evidence/sql/A6_overlapping_confirmed_bookings.json</code>, <code>Q3_rooms_available_12_to_14_march.json</code>.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-11 - Checkout filter is documented as &ge; but implemented as &le;</h3>
+<p><span class="tag">Documentation</span><span class="tag">API</span><span class="sev medium">Medium severity</span> <span class="sev medium">P2 priority</span></p>
+<p><strong>Environment:</strong> E2. <strong>Steps:</strong> create booking 136 (checkout 2026-12-21) and booking 145 (checkout 2026-12-28); call <code>GET /booking?checkout=2026-12-26</code> and <code>?checkout=2026-12-20</code>.</p>
+<p><strong>Actual:</strong> <code>checkout=2026-12-26</code> returns only booking 136; <code>checkout=2026-12-20</code> returns <code>[]</code>. The 12-28 checkout is excluded even though it is greater than 12-26. <strong>Expected:</strong> per the docs, both 12-21 and 12-28 are greater than 12-26, so both should be returned. <em>Source:</em> the API documentation text quoted in Part 4.3.</p>
+<p><strong>Why P2:</strong> wrong availability/reporting for any client using the documented filter; data is not lost, but reports are wrong. <strong>Evidence:</strong> <code>evidence/api/_summary_checkout_filter.json</code>, <code>checkout-filter-create-EarlyOut.json</code>, <code>checkout-filter-create-LateOut.json</code>.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-12 - Failed authentication returns HTTP 200 and a reason instead of 401/403</h3>
+<p><span class="tag">API</span><span class="tag">Documentation</span><span class="sev medium">Medium severity</span> <span class="sev medium">P2 priority</span></p>
+<p><strong>Environment:</strong> E2. <strong>Steps:</strong> POST <code>/auth</code> with a wrong password, then with an empty body.</p>
+<p><strong>Actual:</strong> both return 200 with <code>{"reason":"Bad credentials"}</code> and no token. <strong>Expected:</strong> 401/403 (or 400 for missing fields) with an error body; the docs only define 200 with a token. <em>Source:</em> HTTP auth semantics and the documented response schema.</p>
+<p><strong>Why P2:</strong> clients and monitors see a success status; brute-force or broken integrations are invisible. <strong>Evidence:</strong> <code>evidence/api/auth-invalid.json</code>, <code>auth-missing-fields.json</code>.</p>
+</div>
+
+<div class="bug">
+<h3>BUG-13 - Admin unread badge can disagree with the message list</h3>
+<p><span class="tag">UX</span><span class="tag">Non-obvious</span><span class="tag">Admin state</span><span class="sev low">Low severity</span> <span class="sev low">P3 priority</span></p>
+<p><strong>Environment:</strong> E1, admin session. <strong>Steps:</strong> log in; read the navigation badge; open Messages; compare with the <code>read</code> flags in <code>GET /ui-api/message</code>.</p>
+<p><strong>Actual (captured once):</strong> the list contained four messages with <code>read:false</code>; the navigation showed "Messages 3". <strong>Expected:</strong> the badge equals the unread count (or is explicitly "total"); it should update after read/delete. <em>Source:</em> the label "Messages" plus the list state; a badge that disagrees with the list is ambiguous.</p>
+<p><strong>Why P3:</strong> the owner may miss an enquiry, but the impact is low and the capture is a single observation on a shared environment. Retest after a clean reset before fixing. <strong>Evidence:</strong> <code>evidence/network/message-admin-check.json</code>, <code>evidence/ui/admin-messages-list.png</code>.</p>
+</div>
+
+<h2 class="page">Part 7 - Test strategy and improvements</h2>
+
+<h3>7.1 Test pyramid for this product</h3>
+<table>
+  <thead><tr><th>Layer</th><th>Share</th><th>What belongs there</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Unit / component</td><td>~50%</td><td>Date parsing and interval rules, price/fee calculation, validation, status/payment state machine, availability predicate.</td><td>These are fast, deterministic and catch the exact class of defects found here (NaN, negative totals, &le; vs &ge;, duplicate capture) before a browser or API is involved.</td></tr>
+    <tr><td>API / contract</td><td>~30%</td><td>Every <code>/ui-api</code> and Restful-booker endpoint, schema/status/content-type, auth, filters, invalid data, UI-response contract.</td><td>The two systems disagree on room existence and date rules; contract tests are the cheapest place to see that. They are also stable on a shared environment when data is created per test.</td></tr>
+    <tr><td>UI end-to-end</td><td>~15%</td><td>Browse &rarr; availability &rarr; book &rarr; confirmation &rarr; admin visible; contact &rarr; admin message; login; mobile smoke.</td><td>A few critical journeys prove the wiring; broad UI coverage would be slow and flaky against shared data.</td></tr>
+    <tr><td>Manual exploratory</td><td>~5%</td><td>New features, state transitions, date/time edges, accessibility, devtools/API comparison, visual/mobile checks.</td><td>Humans still find the unexpected (the orphan room and the badge mismatch were exploratory finds).</td></tr>
+  </tbody>
+</table>
+<p>For this codebase I would push hard on the first two layers because most of the serious findings are data and validation problems, not rendering problems. UI automation stays on the revenue path and the admin/public hand-off.</p>
+
+<h3>7.2 Smoke suite (target &lt; 15 min, every deploy)</h3>
+<ol>
+  <li>Home returns 200; hero, 3 room cards, contact form visible; no console error.</li>
+  <li><code>GET /ui-api/room</code> matches the room cards and prices.</li>
+  <li>Availability search for a known-free future window returns a room.</li>
+  <li>Valid booking creates, confirms and appears in admin; cleanup succeeds.</li>
+  <li>Admin login works; messages and bookings lists load.</li>
+  <li>Contact form creates a message and it appears in admin; cleanup succeeds.</li>
+  <li>Restful-booker <code>/ping</code>, auth, create/read/delete chain.</li>
+  <li>Price sanity: 2 nights = 2 x rate + fees; total is positive and finite.</li>
+  <li>No 5xx in the browser network log during the journey.</li>
+</ol>
+
+<h3>7.3 Regression suite and release checklist</h3>
+<ul>
+  <li><strong>Regression:</strong> all P0/P1 cases from the 35-case pack, plus the 42-request collection and the SQL audit. Run on every pull request; full pass nightly. Keep the six automated picks as the first ring; add TC-027 and TC-030 next.</li>
+  <li><strong>Release checklist:</strong> CI green; smoke green against the release URL; no open P0/P1; API contract and status codes checked; SQL data-integrity queries clean; accessibility spot check (labels, alt, focus); 375px smoke; admin/public sync; test data cleaned up; known defects and waivers recorded; rollback plan.</li>
+</ul>
+
+<h3>7.4 Test data and flaky tests on a shared, resetting environment</h3>
+<ul>
+  <li><strong>Create what you need:</strong> a data factory prefixes every guest/message with a run id and timestamp. Never assume an id, a count, or that a room is free.</li>
+  <li><strong>Derive dates from "today"</strong> in the test, not hard-coded calendar dates; discover availability from <code>/ui-api/report/room/:id</code> and pick a non-overlapping window.</li>
+  <li><strong>Clean up in <code>finally</code></strong> through the admin session or API token; accept 404 as "already gone"; never delete other testers' data.</li>
+  <li><strong>Serialize</strong> the suite (workers = 1) and avoid assertions on global totals, ordering, or other people's records.</li>
+  <li><strong>Retry only infrastructure</strong> (network/5xx/Cloudflare), never assertions. Capture trace, screenshot, video and the request/response on failure.</li>
+  <li><strong>Mark known defects with <code>test.fail()</code></strong> so the suite stays meaningful; a fix flips the test to "passed unexpectedly" and removes the marker.</li>
+  <li><strong>Keep secrets in the environment</strong>, blank them in exported collections, and capture a fresh token at run time.</li>
+</ul>
+
+<h3>7.5 Three quality measures to track first</h3>
+<ol>
+  <li><strong>Escaped critical defects per release</strong> (money, overbooking, orphan data). This is the measure that matters most; it tells us whether the pyramid is catching the right risks.</li>
+  <li><strong>Booking funnel success and error rate by step</strong> (search &rarr; form &rarr; POST &rarr; confirmation). A rise in 409/500 or drop-off localises regressions and reflects real guest pain.</li>
+  <li><strong>UI/API contract mismatch count</strong> from the contract suite (status, schema, room existence, price echo). It directly measures the failure mode this assessment kept finding.</li>
+</ol>
+<p class="note">Supporting signals: message unread/read consistency, p95 response time for booking and admin lists, and accessibility violations per release. I would not start with coverage percentage; it does not predict these risks.</p>
+
+<h3>7.6 Five improvements, prioritised</h3>
+<table>
+  <thead><tr><th>#</th><th>Problem</th><th>Change</th><th>Effort vs value</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Client-side-only date/price validation; API accepts impossible stays.</td><td>Validate on the server: check-in &ge; today, checkout &gt; check-in, totalprice &ge; 0, dates in CCYY-MM-DD; mirror the messages in the UI; add contract tests.</td><td>Medium effort / very high value - removes BUG-01, 02, 03, 04, 06 in one change.</td></tr>
+    <tr><td>2</td><td>Double and over-capture.</td><td>Idempotency key on payment; unique partial index on captured payment per booking; derive amount from the booking inside one transaction; reconcile and alert.</td><td>Medium / very high - protects real money.</td></tr>
+    <tr><td>3</td><td>Overlapping confirmed bookings and orphan room ids.</td><td>Exclusion constraint on room + date range for confirmed rows; existence check/FK for room and guest; lock the room during booking.</td><td>Medium-high / very high - protects the core promise.</td></tr>
+    <tr><td>4</td><td>Raw, duplicated backend errors; missing labels and wrong alt text.</td><td>Map errors to field-level messages with one clear sentence; add labels/aria labels; unique, meaningful alt per room.</td><td>Low / high - improves UX and accessibility immediately.</td></tr>
+    <tr><td>5</td><td>Auth uses 200 for failure; unsupported methods return 404; checkout filter contradicts docs.</td><td>Return 401/403 for bad credentials, 405 for unsupported methods, fix the checkout predicate (or the docs), and add a contract test for each.</td><td>Low / medium - reduces client and monitoring confusion.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="page">Appendix - Evidence index</h2>
+<table>
+  <thead><tr><th>Item</th><th>Primary evidence</th></tr></thead>
+  <tbody>
+    <tr><td>BUG-01 past dates</td><td><code>evidence/network/booking-past-dates.json</code>, <code>evidence/ui/booking-past-dates.png</code>, <code>evidence/network/ui-api-probes.json</code></td></tr>
+    <tr><td>BUG-02 reversed dates</td><td><code>evidence/ui/reservation-checkout-before-checkin.png</code>, <code>evidence/network/booking-checkout-before-checkin.json</code></td></tr>
+    <tr><td>BUG-03 same-day</td><td><code>evidence/ui/reservation-same-day.png</code>, <code>evidence/ui/booking-validation-cases.json</code>, <code>evidence/network/booking-same-day.json</code></td></tr>
+    <tr><td>BUG-04 invalid date</td><td><code>evidence/ui/reservation-invalid-date-string.png</code>, <code>evidence/network/booking-invalid-date-string.json</code></td></tr>
+    <tr><td>BUG-05 accessibility</td><td><code>evidence/ui/home-desktop.json</code> (images/inputs), <code>evidence/ui/home-desktop.png</code></td></tr>
+    <tr><td>BUG-06 API invalid data</td><td><code>evidence/api/_summary.md</code>, <code>booking-create-*.json</code> (past, reversed, same-day, invalid-date, negative-price)</td></tr>
+    <tr><td>BUG-07 API 500</td><td><code>evidence/api/booking-create-missing-field.json</code></td></tr>
+    <tr><td>BUG-08 nonexistent room</td><td><code>evidence/network/ui-api-probes.json</code>, <code>evidence/network/home-xhr.json</code></td></tr>
+    <tr><td>BUG-09 double capture</td><td><code>evidence/sql/A10_duplicate_payments.json</code>, <code>A12_payment_total_mismatch.json</code></td></tr>
+    <tr><td>BUG-10 overlap</td><td><code>evidence/sql/A6_overlapping_confirmed_bookings.json</code>, <code>Q3_rooms_available_12_to_14_march.json</code></td></tr>
+    <tr><td>BUG-11 checkout filter</td><td><code>evidence/api/_summary_checkout_filter.json</code>, <code>checkout-filter-create-*.json</code></td></tr>
+    <tr><td>BUG-12 auth 200</td><td><code>evidence/api/auth-invalid.json</code>, <code>auth-missing-fields.json</code></td></tr>
+    <tr><td>BUG-13 admin badge</td><td><code>evidence/network/message-admin-check.json</code>, <code>evidence/ui/admin-messages-list.png</code></td></tr>
+    <tr><td>Postman proof</td><td><code>evidence/api/newman-run.txt</code> (42 requests, 92 assertions, 0 failures)</td></tr>
+    <tr><td>Automation proof</td><td><code>evidence/automation-run.txt</code> (8 passed, 5 expected failures), <code>automation/README.md</code></td></tr>
+    <tr><td>SQL proof</td><td><code>sql/queries.sql</code>, <code>evidence/sql/_all_results.json</code></td></tr>
+  </tbody>
+</table>
+<p class="note">Reproduction: <code>npm test</code> for the Playwright suite; <code>newman run api/collection.json -e &lt;local-env&gt;</code> for the API; <code>sql/queries.sql</code> in any PostgreSQL 17 session for the data. The committed environment has no passwords or tokens. The walkthrough video link is in <code>README.md</code>.</p>
+
+</body>
+</html>

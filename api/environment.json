@@ -1,0 +1,86 @@
+{
+  "name": "Algohire QA - local (secrets blanked)",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "https://restful-booker.herokuapp.com",
+      "enabled": true
+    },
+    {
+      "key": "productBaseUrl",
+      "value": "https://automationintesting.online",
+      "enabled": true
+    },
+    {
+      "key": "rbUsername",
+      "value": "admin",
+      "enabled": true
+    },
+    {
+      "key": "rbPassword",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "productUsername",
+      "value": "admin",
+      "enabled": true
+    },
+    {
+      "key": "productPassword",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "productToken",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "token",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "bookingId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "defectPastId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "defectReverseId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "defectSameDayId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "defectBadDateId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "defectNegPriceId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "uiBookingId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "uiOrphanId",
+      "value": "",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

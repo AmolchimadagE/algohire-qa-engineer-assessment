@@ -1,0 +1,46 @@
+{
+  "name": "Q4_nights_booked_per_room_march_2026",
+  "columns": [
+    "id",
+    "room_number",
+    "nights_booked_march"
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "room_number": "101",
+      "nights_booked_march": 7
+    },
+    {
+      "id": 2,
+      "room_number": "102",
+      "nights_booked_march": 3
+    },
+    {
+      "id": 3,
+      "room_number": "103",
+      "nights_booked_march": 0
+    },
+    {
+      "id": 4,
+      "room_number": "201",
+      "nights_booked_march": 3
+    },
+    {
+      "id": 5,
+      "room_number": "202",
+      "nights_booked_march": 0
+    },
+    {
+      "id": 6,
+      "room_number": "101",
+      "nights_booked_march": 1
+    },
+    {
+      "id": 7,
+      "room_number": "203",
+      "nights_booked_march": 0
+    }
+  ],
+  "rowCount": 7
+}

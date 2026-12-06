@@ -1,0 +1,70 @@
+{
+  "messages": {
+    "status": 200,
+    "body": {
+      "messages": [
+        {
+          "id": 1,
+          "name": "James Dean",
+          "read": false,
+          "subject": "Booking enquiry"
+        },
+        {
+          "id": 3,
+          "name": "ttt ttt",
+          "read": false,
+          "subject": "You have a new booking!"
+        },
+        {
+          "id": 4,
+          "name": "QA Edge PastDates",
+          "read": false,
+          "subject": "You have a new booking!"
+        },
+        {
+          "id": 5,
+          "name": "QA Contact",
+          "read": false,
+          "subject": "QA assessment contact"
+        }
+      ]
+    }
+  },
+  "target": {
+    "id": 5,
+    "name": "QA Contact",
+    "read": false,
+    "subject": "QA assessment contact"
+  },
+  "clicked": true,
+  "detail": "Restful Booker Platform Demo\nRooms\nReport\nBranding\nMessages 3\nFront Page\nLogout\n\nName\n\nSubject\n\nJames Dean\nBooking enquiry\nttt ttt\nYou have a new booking!\nQA Edge PastDates\nYou have a new booking!\nQA Contact\nQA assessment contact\n\nFrom: QA Contact\n\nPhone: 07000000011\n\nEmail: qa.contact.assess@example.com\n\nQA assessment contact\n\nMade-up test message. Please ignore and delete.\n\nClose",
+  "cleanup": {
+    "status": 200,
+    "text": "{\"success\":true}"
+  },
+  "after": {
+    "status": 200,
+    "body": {
+      "messages": [
+        {
+          "id": 1,
+          "name": "James Dean",
+          "read": false,
+          "subject": "Booking enquiry"
+        },
+        {
+          "id": 3,
+          "name": "ttt ttt",
+          "read": false,
+          "subject": "You have a new booking!"
+        },
+        {
+          "id": 4,
+          "name": "QA Edge PastDates",
+          "read": false,
+          "subject": "You have a new booking!"
+        }
+      ]
+    }
+  }
+}

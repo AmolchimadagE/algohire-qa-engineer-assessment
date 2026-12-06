@@ -1,0 +1,1396 @@
+{
+  "info": {
+    "name": "Algohire QA - Restful-booker API + product comparison",
+    "description": "Part 4 API collection for the Algohire QA Engineer assessment.\n\nOrder matters: run folders top to bottom. Run 01 Auth first; it stores the Restful-booker token. The lifecycle folder stores bookingId; the defect folder stores and then cleans up its own booking ids.\n\nEnvironment: fill rbPassword and productPassword before running (blanked in the submitted environment). The demo credentials are published in each product documentation.\nKnown-defect requests are named DEFECT and assert the observed broken behaviour so the evidence is reproducible. See report/report.pdf Part 4 and evidence/api/.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Auth",
+      "item": [
+        {
+          "name": "Create token - valid credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth",
+            "description": "Happy path. Stores the token in the environment for the chained lifecycle.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{rbUsername}}\",\n  \"password\": \"{{rbPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Content-Type is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"returns a non-empty token\", () => { pm.expect(json.token).to.be.a(\"string\"); pm.expect(json.token.length).to.be.above(0); pm.environment.set(\"token\", json.token); });",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create token - wrong password (DEFECT: HTTP 200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth",
+            "description": "Known defect: a failed login returns 200 with a reason field instead of a 4xx. Assertions document observed behaviour.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{rbUsername}}\",\n  \"password\": \"definitely-wrong\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DEFECT: failed auth returns 200, not 401/403\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"DEFECT: body says Bad credentials\", () => pm.expect(json.reason).to.eql(\"Bad credentials\"));",
+                  "pm.test(\"no token is issued\", () => pm.expect(json.token).to.be.undefined);",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create token - missing credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200 (observed; no 4xx validation)\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"no token is issued\", () => pm.expect(pm.response.json().token).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Read and health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ping",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get booking ids",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Content-Type is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"response is a non-empty array of booking ids\", () => { pm.expect(json).to.be.an(\"array\"); pm.expect(json.length).to.be.above(0); pm.expect(json[0]).to.have.property(\"bookingid\"); });",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get booking ids - filter by lastname",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking?lastname=QAProbeFilter",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"returns an array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get booking by id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/1",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"body has the documented booking shape\", () => { pm.expect(json).to.include.keys(\"firstname\",\"lastname\",\"totalprice\",\"depositpaid\",\"bookingdates\"); pm.expect(json.bookingdates).to.have.all.keys(\"checkin\",\"checkout\"); pm.expect(json.totalprice).to.be.a(\"number\"); });",
+                  "pm.test(\"Content-Type is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get booking by id - not found",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/999999",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Booking lifecycle (chained, 7+1 requests)",
+      "item": [
+        {
+          "name": "Create booking (chain 1/7)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "Creates the booking used by the rest of the chained folder; stores bookingid.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"QAProbe\",\n  \"lastname\": \"Assessment\",\n  \"totalprice\": 240,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-20\",\n    \"checkout\": \"2026-12-22\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200 (as documented)\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"returns a numeric bookingid\", () => { pm.expect(json.bookingid).to.be.a(\"number\"); pm.environment.set(\"bookingId\", json.bookingid); });",
+                  "pm.test(\"echoes the booking payload\", () => { pm.expect(json.booking.firstname).to.eql(\"QAProbe\"); pm.expect(json.booking.lastname).to.eql(\"Assessment\"); pm.expect(json.booking.bookingdates.checkin).to.eql(\"2026-12-20\"); pm.expect(json.booking.totalprice).to.eql(240); });",
+                  "pm.test(\"Content-Type is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read created booking (chain 2/7)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"read-back matches the create payload\", () => { pm.expect(json.firstname).to.eql(\"QAProbe\"); pm.expect(json.lastname).to.eql(\"Assessment\"); pm.expect(json.totalprice).to.eql(240); pm.expect(json.bookingdates.checkout).to.eql(\"2026-12-22\"); });",
+                  "pm.test(\"Content-Type is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update booking - PUT (chain 3/7)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"QAProbe\",\n  \"lastname\": \"QAUpdated\",\n  \"totalprice\": 260,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-20\",\n    \"checkout\": \"2026-12-22\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"full update is reflected\", () => { pm.expect(json.lastname).to.eql(\"QAUpdated\"); pm.expect(json.totalprice).to.eql(260); });",
+                  "pm.test(\"Content-Type is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify PUT (chain 4/7)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET returns the updated values\", () => { const json = pm.response.json(); pm.expect(json.lastname).to.eql(\"QAUpdated\"); pm.expect(json.totalprice).to.eql(260); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Partial update - PATCH (chain 5/7)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"additionalneeds\": \"Late checkout\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test(\"only additionalneeds changed\", () => { pm.expect(json.additionalneeds).to.eql(\"Late checkout\"); pm.expect(json.lastname).to.eql(\"QAUpdated\"); pm.expect(json.totalprice).to.eql(260); });",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify PATCH (chain 6/7)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"GET returns the patched value\", () => pm.expect(pm.response.json().additionalneeds).to.eql(\"Late checkout\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete booking (chain 7/7)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 201 (as documented)\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirm booking is gone",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{bookingId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Negative, edge and validation defects",
+      "item": [
+        {
+          "name": "Update without token",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/1",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"QAProbe\",\n  \"lastname\": \"NoAuth\",\n  \"totalprice\": 1,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-20\",\n    \"checkout\": \"2026-12-22\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Patch without token",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/1",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastname\": \"NoAuth\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete without token",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/1",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"responds within 3000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create past-dated booking (DEFECT: accepted)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "KNOWN DEFECT probe. The request intentionally sends invalid data to prove the API accepts it. The booking is deleted by the next request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"QADefectPast\",\n  \"lastname\": \"Assessment\",\n  \"totalprice\": 240,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2026-11-01\",\n    \"checkout\": \"2026-11-03\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DEFECT: request is accepted with 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"stores a booking id\", () => { const j = pm.response.json(); pm.expect(j.bookingid).to.be.a(\"number\"); pm.environment.set(\"defectPastId\", j.bookingid); });",
+                  "pm.test(\"DEFECT: past check-in is stored unchanged\", () => pm.expect(pm.response.json().booking.bookingdates.checkin).to.eql(\"2026-11-01\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cleanup past-dated booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{defectPastId}}",
+            "description": "Keeps the shared environment clean. Safe to skip if the create request was rejected."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"cleanup deleted or no booking was created\", () => pm.expect([201, 404]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create reversed booking (DEFECT: accepted)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "KNOWN DEFECT probe. The request intentionally sends invalid data to prove the API accepts it. The booking is deleted by the next request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"QADefectReverse\",\n  \"lastname\": \"Assessment\",\n  \"totalprice\": 240,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-22\",\n    \"checkout\": \"2026-12-20\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DEFECT: request is accepted with 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"stores a booking id\", () => { const j = pm.response.json(); pm.expect(j.bookingid).to.be.a(\"number\"); pm.environment.set(\"defectReverseId\", j.bookingid); });",
+                  "pm.test(\"DEFECT: checkout-before-checkin is stored\", () => { const d = pm.response.json().booking.bookingdates; pm.expect(d.checkin).to.eql(\"2026-12-22\"); pm.expect(d.checkout).to.eql(\"2026-12-20\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cleanup reversed booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{defectReverseId}}",
+            "description": "Keeps the shared environment clean. Safe to skip if the create request was rejected."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"cleanup deleted or no booking was created\", () => pm.expect([201, 404]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create same-day booking (DEFECT: accepted)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "KNOWN DEFECT probe. The request intentionally sends invalid data to prove the API accepts it. The booking is deleted by the next request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"QADefectSameDay\",\n  \"lastname\": \"Assessment\",\n  \"totalprice\": 240,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-20\",\n    \"checkout\": \"2026-12-20\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DEFECT: request is accepted with 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"stores a booking id\", () => { const j = pm.response.json(); pm.expect(j.bookingid).to.be.a(\"number\"); pm.environment.set(\"defectSameDayId\", j.bookingid); });",
+                  "pm.test(\"DEFECT: zero-night stay is stored\", () => { const d = pm.response.json().booking.bookingdates; pm.expect(d.checkin).to.eql(d.checkout); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cleanup same-day booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{defectSameDayId}}",
+            "description": "Keeps the shared environment clean. Safe to skip if the create request was rejected."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"cleanup deleted or no booking was created\", () => pm.expect([201, 404]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create invalid-date booking (DEFECT: stored as 0NaN-aN-aN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "KNOWN DEFECT probe. The request intentionally sends invalid data to prove the API accepts it. The booking is deleted by the next request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"QADefectBadDate\",\n  \"lastname\": \"Assessment\",\n  \"totalprice\": 240,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"not-a-date\",\n    \"checkout\": \"2026-12-20\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DEFECT: request is accepted with 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"stores a booking id\", () => { const j = pm.response.json(); pm.expect(j.bookingid).to.be.a(\"number\"); pm.environment.set(\"defectBadDateId\", j.bookingid); });",
+                  "pm.test(\"DEFECT: invalid date is coerced to 0NaN-aN-aN\", () => pm.expect(pm.response.json().booking.bookingdates.checkin).to.eql(\"0NaN-aN-aN\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cleanup invalid-date booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{defectBadDateId}}",
+            "description": "Keeps the shared environment clean. Safe to skip if the create request was rejected."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"cleanup deleted or no booking was created\", () => pm.expect([201, 404]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create negative-price booking (DEFECT: accepted)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "KNOWN DEFECT probe. The request intentionally sends invalid data to prove the API accepts it. The booking is deleted by the next request.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"QADefectNegPrice\",\n  \"lastname\": \"Assessment\",\n  \"totalprice\": -500,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-20\",\n    \"checkout\": \"2026-12-22\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DEFECT: request is accepted with 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"stores a booking id\", () => { const j = pm.response.json(); pm.expect(j.bookingid).to.be.a(\"number\"); pm.environment.set(\"defectNegPriceId\", j.bookingid); });",
+                  "pm.test(\"DEFECT: negative totalprice is stored\", () => pm.expect(pm.response.json().booking.totalprice).to.eql(-500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cleanup negative-price booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/{{defectNegPriceId}}",
+            "description": "Keeps the shared environment clean. Safe to skip if the create request was rejected."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"cleanup deleted or no booking was created\", () => pm.expect([201, 404]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create booking missing firstname (DEFECT: 500)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking",
+            "description": "A missing required field should be a 4xx validation error. The API returns 500 with no useful body.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastname\": \"NoFirstname\",\n  \"totalprice\": 100,\n  \"depositpaid\": false,\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-20\",\n    \"checkout\": \"2026-12-22\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DEFECT: missing required field returns 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"DEFECT: no validation message is returned\", () => pm.expect(pm.response.text()).to.not.include(\"firstname\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unsupported route returns 404 (not 405)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/1/extra",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"observed 404 for an unsupported route\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unsupported method returns 404 (not 405)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking/1",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"observed 404 for POST /booking/1\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DOC DEFECT: checkout filter is <= but documented >=",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/booking?checkout=2026-12-26",
+            "description": "Documentation says checkout is \"greater than or equal to\" the supplied date. Manual evidence: a booking with checkout 2026-12-28 was NOT returned for checkout=2026-12-26, while one with checkout 2026-12-21 WAS returned -> implementation uses <=. See evidence/api/checkout-filter-eq-2026-12-26.json."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"response is an array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 Product API comparison (automationintesting.online)",
+      "item": [
+        {
+          "name": "Product: admin login (captures cookie token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{productBaseUrl}}/ui-api/auth/login",
+            "description": "The product admin is cookie based. Fill productUsername/productPassword in the environment to enable the cleanup requests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{productUsername}}\",\n  \"password\": \"{{productPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"login response is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"captures the admin token for cleanup\", () => { pm.expect(j.token).to.be.a(\"string\"); pm.environment.set(\"productToken\", j.token); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Product: get rooms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{productBaseUrl}}/ui-api/room",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"rooms array is present\", () => pm.expect(pm.response.json().rooms).to.be.an(\"array\").and.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Product: get room availability report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{productBaseUrl}}/ui-api/report/room/1",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"report is an array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Product: replay captured browser booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{productBaseUrl}}/ui-api/booking",
+            "description": "Captured from the browser while booking room 1. Replayed against the product API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-20\",\n    \"checkout\": \"2026-12-22\"\n  },\n  \"depositpaid\": false,\n  \"email\": \"qa.api.replay@example.com\",\n  \"firstname\": \"QA Replay\",\n  \"lastname\": \"Browser\",\n  \"phone\": \"07000000099\",\n  \"roomid\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"returns a booking id and echoes roomid 1\", () => { pm.expect(j.bookingid).to.be.a(\"number\"); pm.expect(j.roomid).to.eql(1); pm.environment.set(\"uiBookingId\", j.bookingid); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Product: cleanup replayed booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{productToken}}"
+              }
+            ],
+            "url": "{{productBaseUrl}}/ui-api/booking/{{uiBookingId}}",
+            "description": "Requires the admin cookie from \"Product: admin login\"."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"deleted or already gone\", () => pm.expect([200, 404]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Product: nonexistent roomid (DEFECT: accepted)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{productBaseUrl}}/ui-api/booking",
+            "description": "No room 9999 exists in GET /ui-api/room, but the API still creates a booking. This is the UI/API disagreement reported as BUG-08.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-20\",\n    \"checkout\": \"2026-12-22\"\n  },\n  \"depositpaid\": false,\n  \"email\": \"qa.api.orphan@example.com\",\n  \"firstname\": \"QA Orphan\",\n  \"lastname\": \"Room9999\",\n  \"phone\": \"07000000098\",\n  \"roomid\": 9999\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"DEFECT: API accepts a booking for a nonexistent room\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"DEFECT: echo roomid 9999\", () => { pm.expect(j.roomid).to.eql(9999); pm.environment.set(\"uiOrphanId\", j.bookingid); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Product: cleanup orphan booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{productToken}}"
+              }
+            ],
+            "url": "{{productBaseUrl}}/ui-api/booking/{{uiOrphanId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"deleted or already gone\", () => pm.expect([200, 404]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Product: booking without roomid is rejected",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{productBaseUrl}}/ui-api/booking",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingdates\": {\n    \"checkin\": \"2026-12-20\",\n    \"checkout\": \"2026-12-22\"\n  },\n  \"depositpaid\": false,\n  \"email\": \"qa.api.noroom@example.com\",\n  \"firstname\": \"QA NoRoom\",\n  \"lastname\": \"Probe\",\n  \"phone\": \"07000000097\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"explains the roomid constraint\", () => pm.expect(pm.response.text()).to.include(\"greater than or equal to 1\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Product: contact message with invalid email is rejected",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{productBaseUrl}}/ui-api/message",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA Contact\",\n  \"email\": \"bad-email\",\n  \"phone\": \"07000000010\",\n  \"subject\": \"QA invalid email\",\n  \"description\": \"This should be rejected.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"mentions the email problem\", () => pm.expect(pm.response.text()).to.include(\"well-formed email\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

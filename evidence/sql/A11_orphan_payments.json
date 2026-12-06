@@ -1,0 +1,20 @@
+{
+  "name": "A11_orphan_payments",
+  "columns": [
+    "payment_id",
+    "booking_id",
+    "amount",
+    "status",
+    "paid_at"
+  ],
+  "rows": [
+    {
+      "payment_id": 7,
+      "booking_id": 15,
+      "amount": 4000,
+      "status": "captured",
+      "paid_at": "2026-02-24T07:30:00.000Z"
+    }
+  ],
+  "rowCount": 1
+}

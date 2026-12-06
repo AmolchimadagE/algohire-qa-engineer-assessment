@@ -1,0 +1,258 @@
+[
+  {
+    "name": "auth-valid",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/auth",
+    "status": 200,
+    "responseTimeMs": 2115,
+    "responseBody": "{\"token\":\"[redacted]\"}"
+  },
+  {
+    "name": "auth-invalid",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/auth",
+    "status": 200,
+    "responseTimeMs": 896,
+    "responseBody": "{\"reason\":\"Bad credentials\"}"
+  },
+  {
+    "name": "auth-missing-fields",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/auth",
+    "status": 200,
+    "responseTimeMs": 296,
+    "responseBody": "{\"reason\":\"Bad credentials\"}"
+  },
+  {
+    "name": "booking-create-valid",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "status": 200,
+    "responseTimeMs": 303,
+    "responseBody": "{\"bookingid\":4608,\"booking\":{\"firstname\":\"QAProbe\",\"lastname\":\"Assessment\",\"totalprice\":240,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-12-20\",\"checkout\":\"2026-12-22\"},\"additionalneeds\":\"Breakfast\"}}"
+  },
+  {
+    "name": "booking-get-valid",
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking/4608",
+    "status": 200,
+    "responseTimeMs": 308,
+    "responseBody": "{\"firstname\":\"QAProbe\",\"lastname\":\"Assessment\",\"totalprice\":240,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-12-20\",\"checkout\":\"2026-12-22\"},\"additionalneeds\":\"Breakfast\"}"
+  },
+  {
+    "name": "booking-get-missing",
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking/999999",
+    "status": 404,
+    "responseTimeMs": 301,
+    "responseBody": "Not Found"
+  },
+  {
+    "name": "booking-get-nonnumeric",
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking/not-a-number",
+    "status": 404,
+    "responseTimeMs": 304,
+    "responseBody": "Not Found"
+  },
+  {
+    "name": "booking-update-noauth",
+    "method": "PUT",
+    "url": "https://restful-booker.herokuapp.com/booking/4608",
+    "status": 403,
+    "responseTimeMs": 210,
+    "responseBody": "Forbidden"
+  },
+  {
+    "name": "booking-patch-noauth",
+    "method": "PATCH",
+    "url": "https://restful-booker.herokuapp.com/booking/4608",
+    "status": 403,
+    "responseTimeMs": 216,
+    "responseBody": "Forbidden"
+  },
+  {
+    "name": "booking-delete-noauth",
+    "method": "DELETE",
+    "url": "https://restful-booker.herokuapp.com/booking/4608",
+    "status": 403,
+    "responseTimeMs": 212,
+    "responseBody": "Forbidden"
+  },
+  {
+    "name": "booking-update-token",
+    "method": "PUT",
+    "url": "https://restful-booker.herokuapp.com/booking/4608",
+    "status": 200,
+    "responseTimeMs": 273,
+    "responseBody": "{\"firstname\":\"QAProbe\",\"lastname\":\"TokenUpdate\",\"totalprice\":240,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-12-20\",\"checkout\":\"2026-12-22\"},\"additionalneeds\":\"Breakfast\"}"
+  },
+  {
+    "name": "booking-patch-token",
+    "method": "PATCH",
+    "url": "https://restful-booker.herokuapp.com/booking/4608",
+    "status": 200,
+    "responseTimeMs": 299,
+    "responseBody": "{\"firstname\":\"QAProbe\",\"lastname\":\"TokenUpdate\",\"totalprice\":240,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-12-20\",\"checkout\":\"2026-12-22\"},\"additionalneeds\":\"Late checkout\"}"
+  },
+  {
+    "name": "booking-update-basic",
+    "method": "PUT",
+    "url": "https://restful-booker.herokuapp.com/booking/4608",
+    "status": 200,
+    "responseTimeMs": 304,
+    "responseBody": "{\"firstname\":\"QAProbe\",\"lastname\":\"BasicUpdate\",\"totalprice\":240,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-12-20\",\"checkout\":\"2026-12-22\"},\"additionalneeds\":\"Breakfast\"}"
+  },
+  {
+    "name": "booking-filter-firstname",
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking?firstname=QAProbe",
+    "status": 200,
+    "responseTimeMs": 304,
+    "responseBody": "[{\"bookingid\":4608}]"
+  },
+  {
+    "name": "booking-filter-unknown",
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking?firstname=DefinitelyNoSuchGuestXYZ",
+    "status": 200,
+    "responseTimeMs": 284,
+    "responseBody": "[]"
+  },
+  {
+    "name": "booking-create-past-dates",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "status": 200,
+    "responseTimeMs": 211,
+    "responseBody": "{\"bookingid\":4636,\"booking\":{\"firstname\":\"QAProbePast\",\"lastname\":\"Assessment\",\"totalprice\":240,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-11-01\",\"checkout\":\"2026-11-03\"},\"additionalneeds\":\"Breakfast\"}}"
+  },
+  {
+    "name": "booking-create-checkout-before",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "status": 200,
+    "responseTimeMs": 314,
+    "responseBody": "{\"bookingid\":4637,\"booking\":{\"firstname\":\"QAProbeReverse\",\"lastname\":\"Assessment\",\"totalprice\":240,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-12-22\",\"checkout\":\"2026-12-20\"},\"additionalneeds\":\"Breakfast\"}}"
+  },
+  {
+    "name": "booking-create-same-day",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "status": 200,
+    "responseTimeMs": 310,
+    "responseBody": "{\"bookingid\":4641,\"booking\":{\"firstname\":\"QAProbeSameDay\",\"lastname\":\"Assessment\",\"totalprice\":240,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-12-20\",\"checkout\":\"2026-12-20\"},\"additionalneeds\":\"Breakfast\"}}"
+  },
+  {
+    "name": "booking-create-invalid-date",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "status": 200,
+    "responseTimeMs": 299,
+    "responseBody": "{\"bookingid\":4644,\"booking\":{\"firstname\":\"QAProbeBadDate\",\"lastname\":\"Assessment\",\"totalprice\":240,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"0NaN-aN-aN\",\"checkout\":\"2026-12-20\"},\"additionalneeds\":\"Breakfast\"}}"
+  },
+  {
+    "name": "booking-create-negative-price",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "status": 200,
+    "responseTimeMs": 301,
+    "responseBody": "{\"bookingid\":4647,\"booking\":{\"firstname\":\"QAProbeNegPrice\",\"lastname\":\"Assessment\",\"totalprice\":-500,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2026-12-20\",\"checkout\":\"2026-12-22\"},\"additionalneeds\":\"Breakfast\"}}"
+  },
+  {
+    "name": "booking-create-missing-field",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "status": 500,
+    "responseTimeMs": 305,
+    "responseBody": "Internal Server Error"
+  },
+  {
+    "name": "booking-create-xml",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "status": 200,
+    "responseTimeMs": 303,
+    "responseBody": "<?xml version='1.0'?>\n<created-booking>\n    <bookingid>4651</bookingid>\n    <booking>\n        <firstname>QAProbeXml</firstname>\n        <lastname>Assessment</lastname>\n        <totalprice>99</totalprice>\n        <depositpaid>true</depositpaid>\n        <bookingdates>\n            <checkin>2026-12-20</checkin>\n            <checkout>2026-12-22</checkout>\n        </bookingdates>\n        <additionalneeds>None</additionalneeds>\n    </booking>\n</created-booking>"
+  },
+  {
+    "name": "booking-get-xml",
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking/1",
+    "status": 200,
+    "responseTimeMs": 303,
+    "responseBody": "<?xml version='1.0'?>\n<booking>\n    <firstname>Mark</firstname>\n    <lastname>Smith</lastname>\n    <totalprice>137</totalprice>\n    <depositpaid>false</depositpaid>\n    <bookingdates>\n        <checkin>2021-11-26</checkin>\n        <checkout>2024-09-30</checkout>\n    </bookingdates>\n    <additionalneeds>Breakfast</additionalneeds>\n</booking>"
+  },
+  {
+    "name": "booking-wrong-endpoint",
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking/1/extra",
+    "status": 404,
+    "responseTimeMs": 306,
+    "responseBody": "Not Found"
+  },
+  {
+    "name": "booking-method-not-allowed",
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking/1",
+    "status": 404,
+    "responseTimeMs": 297,
+    "responseBody": "Not Found"
+  },
+  {
+    "name": "booking-delete-token",
+    "method": "DELETE",
+    "url": "https://restful-booker.herokuapp.com/booking/4608",
+    "status": 201,
+    "responseTimeMs": 286,
+    "responseBody": "Created"
+  },
+  {
+    "name": "booking-get-after-delete",
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking/4608",
+    "status": 404,
+    "responseTimeMs": 224,
+    "responseBody": "Not Found"
+  },
+  {
+    "name": "cleanup-booking-create-past-dates",
+    "method": "DELETE",
+    "url": "https://restful-booker.herokuapp.com/booking/4636",
+    "status": 201,
+    "responseTimeMs": 209,
+    "responseBody": "Created"
+  },
+  {
+    "name": "cleanup-booking-create-checkout-before",
+    "method": "DELETE",
+    "url": "https://restful-booker.herokuapp.com/booking/4637",
+    "status": 201,
+    "responseTimeMs": 291,
+    "responseBody": "Created"
+  },
+  {
+    "name": "cleanup-booking-create-same-day",
+    "method": "DELETE",
+    "url": "https://restful-booker.herokuapp.com/booking/4641",
+    "status": 201,
+    "responseTimeMs": 306,
+    "responseBody": "Created"
+  },
+  {
+    "name": "cleanup-booking-create-invalid-date",
+    "method": "DELETE",
+    "url": "https://restful-booker.herokuapp.com/booking/4644",
+    "status": 201,
+    "responseTimeMs": 305,
+    "responseBody": "Created"
+  },
+  {
+    "name": "cleanup-booking-create-negative-price",
+    "method": "DELETE",
+    "url": "https://restful-booker.herokuapp.com/booking/4647",
+    "status": 201,
+    "responseTimeMs": 303,
+    "responseBody": "Created"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "name": "A7_invalid_booking_nights",
+  "columns": [
+    "id",
+    "room_id",
+    "guest_id",
+    "checkin",
+    "checkout",
+    "nights",
+    "status"
+  ],
+  "rows": [
+    {
+      "id": 3,
+      "room_id": 2,
+      "guest_id": 3,
+      "checkin": "2026-03-05T00:00:00.000Z",
+      "checkout": "2026-03-03T00:00:00.000Z",
+      "nights": -2,
+      "status": "confirmed"
+    },
+    {
+      "id": 4,
+      "room_id": 3,
+      "guest_id": 4,
+      "checkin": "2026-03-20T00:00:00.000Z",
+      "checkout": "2026-03-20T00:00:00.000Z",
+      "nights": 0,
+      "status": "confirmed"
+    }
+  ],
+  "rowCount": 2
+}

@@ -1,0 +1,8 @@
+{
+  "post": {
+    "status": 200,
+    "url": "https://automationintesting.online/ui-api/message",
+    "body": "{\"success\":true}"
+  },
+  "id": null
+}

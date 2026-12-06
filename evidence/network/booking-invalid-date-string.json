@@ -1,0 +1,9 @@
+{
+  "post": {
+    "status": 400,
+    "url": "https://automationintesting.online/ui-api/booking",
+    "body": "{\"errors\":[\"Failed to create booking\"]}"
+  },
+  "bookingId": null,
+  "cleanup": null
+}

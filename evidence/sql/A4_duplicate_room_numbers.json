@@ -1,0 +1,24 @@
+{
+  "name": "A4_duplicate_room_numbers",
+  "columns": [
+    "room_number",
+    "rows",
+    "room_ids",
+    "types"
+  ],
+  "rows": [
+    {
+      "room_number": "101",
+      "rows": 2,
+      "room_ids": [
+        6,
+        1
+      ],
+      "types": [
+        "Double",
+        "Single"
+      ]
+    }
+  ],
+  "rowCount": 1
+}

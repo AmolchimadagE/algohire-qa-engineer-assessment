@@ -1,0 +1,131 @@
+[
+  {
+    "name": "booking-empty-fields",
+    "url": "https://automationintesting.online/reservation/1?checkin=2026-12-20&checkout=2026-12-22",
+    "fields": {
+      "Firstname": "",
+      "Lastname": "",
+      "Email": "",
+      "Phone": ""
+    },
+    "expected": "Validation should block empty required fields",
+    "formOpened": true,
+    "post": {
+      "status": 400,
+      "url": "https://automationintesting.online/ui-api/booking",
+      "body": "{\"errors\":[\"must not be empty\",\"must not be empty\",\"size must be between 11 and 21\",\"Firstname should not be blank\",\"size must be between 3 and 18\",\"Lastname should not be blank\",\"size must be between 3 and 30\"]}"
+    },
+    "bookingId": null,
+    "cleanup": null,
+    "pageText": "Shady Meadows B&B\nRooms\nBooking\nAmenities\nLocation\nContact\nAdmin\nHome\nRooms\nSingle Room\nSingle Room\nAccessible\n Max 2 Guests\nRoom Description\n\nAenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.\n\nRoom Features\nTV\nWiFi\nSafe\nRoom Policies\nCheck-in & Check-out\nCheck-in: 3:00 PM - 8:00 PM\nCheck-out: By 11:00 AM\nEarly/Late: By arrangement\nHouse Rules\nNo smoking\nNo parties or events\nPets allowed (restrictions apply)\nBook This Room\n£100\nper night\nmust not be empty\nmust not be empty\nsize must be between 11 and 21\nFirstname should not be blank\nsize must be between 3 and 18\nLastname should not be blank\nsize must be between 3 and 30\nPrice Summary\n£100 x 2 nights\n£200\nCleaning fee\n£25\nService fee\n£15\nTotal\n£240\nReserve NowCancel\nSimilar Rooms You Might Like\nDouble\n2 Guests\n£150/night\n\nVestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl.\n\nView Details\nSuite\n2 Guests\n£225/night\n\nEtiam metus metus, fringilla ac sagittis id, consequat vel neque. Nunc commodo quis nisl nec posuere. Etiam at accumsan ex.\n\nView Details\nDouble\n2 Guests\n£120/night\n\nPlease enter a description for this room\n\nView Details\nShady Meadows B&B\n\nWelcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds an",
+    "error": ""
+  },
+  {
+    "name": "booking-invalid-email",
+    "url": "https://automationintesting.online/reservation/1?checkin=2026-12-20&checkout=2026-12-22",
+    "fields": {
+      "Firstname": "QA Edge",
+      "Lastname": "InvalidEmail",
+      "Email": "not-an-email",
+      "Phone": "07000000002"
+    },
+    "expected": "Validation should reject invalid email",
+    "formOpened": true,
+    "post": {
+      "status": 400,
+      "url": "https://automationintesting.online/ui-api/booking",
+      "body": "{\"errors\":[\"must be a well-formed email address\"]}"
+    },
+    "bookingId": null,
+    "cleanup": null,
+    "pageText": "Shady Meadows B&B\nRooms\nBooking\nAmenities\nLocation\nContact\nAdmin\nHome\nRooms\nSingle Room\nSingle Room\nAccessible\n Max 2 Guests\nRoom Description\n\nAenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.\n\nRoom Features\nTV\nWiFi\nSafe\nRoom Policies\nCheck-in & Check-out\nCheck-in: 3:00 PM - 8:00 PM\nCheck-out: By 11:00 AM\nEarly/Late: By arrangement\nHouse Rules\nNo smoking\nNo parties or events\nPets allowed (restrictions apply)\nBook This Room\n£100\nper night\nmust be a well-formed email address\nPrice Summary\n£100 x 2 nights\n£200\nCleaning fee\n£25\nService fee\n£15\nTotal\n£240\nReserve NowCancel\nSimilar Rooms You Might Like\nDouble\n2 Guests\n£150/night\n\nVestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl.\n\nView Details\nSuite\n2 Guests\n£225/night\n\nEtiam metus metus, fringilla ac sagittis id, consequat vel neque. Nunc commodo quis nisl nec posuere. Etiam at accumsan ex.\n\nView Details\nDouble\n2 Guests\n£120/night\n\nPlease enter a description for this room\n\nView Details\nShady Meadows B&B\n\nWelcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\n\nContact Us\n Shady Meadows B&B, Shadows valley, Newingtonfordbu",
+    "error": ""
+  },
+  {
+    "name": "booking-same-day",
+    "url": "https://automationintesting.online/reservation/1?checkin=2026-12-20&checkout=2026-12-20",
+    "fields": {
+      "Firstname": "QA Edge",
+      "Lastname": "SameDay",
+      "Email": "qa.edge.sameday@example.com",
+      "Phone": "07000000003"
+    },
+    "expected": "Zero-night booking should be rejected",
+    "formOpened": true,
+    "post": {
+      "status": 409,
+      "url": "https://automationintesting.online/ui-api/booking",
+      "body": "{\"error\":\"Failed to create booking\"}"
+    },
+    "bookingId": null,
+    "cleanup": null,
+    "pageText": "This page couldn’t load\n\nReload to try again, or go back.\n\nReload\nBack",
+    "error": ""
+  },
+  {
+    "name": "booking-past-dates",
+    "url": "https://automationintesting.online/reservation/1?checkin=2026-11-01&checkout=2026-11-03",
+    "fields": {
+      "Firstname": "QA Edge",
+      "Lastname": "PastDates",
+      "Email": "qa.edge.past@example.com",
+      "Phone": "07000000004"
+    },
+    "expected": "Past dates should be rejected",
+    "formOpened": true,
+    "post": {
+      "status": 201,
+      "url": "https://automationintesting.online/ui-api/booking",
+      "body": "{\"bookingdates\":{\"checkin\":\"2026-11-01\",\"checkout\":\"2026-11-03\"},\"bookingid\":5,\"depositpaid\":false,\"firstname\":\"QA Edge\",\"lastname\":\"PastDates\",\"roomid\":1}"
+    },
+    "bookingId": 5,
+    "cleanup": {
+      "status": 200,
+      "text": "{\"success\":true}"
+    },
+    "pageText": "Shady Meadows B&B\nRooms\nBooking\nAmenities\nLocation\nContact\nAdmin\nHome\nRooms\nSingle Room\nSingle Room\nAccessible\n Max 2 Guests\nRoom Description\n\nAenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.\n\nRoom Features\nTV\nWiFi\nSafe\nRoom Policies\nCheck-in & Check-out\nCheck-in: 3:00 PM - 8:00 PM\nCheck-out: By 11:00 AM\nEarly/Late: By arrangement\nHouse Rules\nNo smoking\nNo parties or events\nPets allowed (restrictions apply)\nBooking Confirmed\n\nYour booking has been confirmed for the following dates:\n\n2026-11-01 - 2026-11-03\n\nReturn home\nSimilar Rooms You Might Like\nDouble\n2 Guests\n£150/night\n\nVestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl.\n\nView Details\nSuite\n2 Guests\n£225/night\n\nEtiam metus metus, fringilla ac sagittis id, consequat vel neque. Nunc commodo quis nisl nec posuere. Etiam at accumsan ex.\n\nView Details\nDouble\n2 Guests\n£120/night\n\nPlease enter a description for this room\n\nView Details\nShady Meadows B&B\n\nWelcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\n\nContact Us\n Shady Meadows B&B, Shadows valley, Newingtonfordburyshire, Dilbery, N1 1AA\n 012345678901\n fake@fake",
+    "error": ""
+  },
+  {
+    "name": "booking-checkout-before-checkin",
+    "url": "https://automationintesting.online/reservation/1?checkin=2026-12-22&checkout=2026-12-20",
+    "fields": {
+      "Firstname": "QA Edge",
+      "Lastname": "NegativeNights",
+      "Email": "qa.edge.negative@example.com",
+      "Phone": "07000000005"
+    },
+    "expected": "Checkout before checkin should be rejected",
+    "formOpened": true,
+    "post": {
+      "status": 409,
+      "url": "https://automationintesting.online/ui-api/booking",
+      "body": "{\"error\":\"Failed to create booking\"}"
+    },
+    "bookingId": null,
+    "cleanup": null,
+    "pageText": "This page couldn’t load\n\nReload to try again, or go back.\n\nReload\nBack",
+    "error": ""
+  },
+  {
+    "name": "booking-invalid-date-string",
+    "url": "https://automationintesting.online/reservation/1?checkin=not-a-date&checkout=2026-12-20",
+    "fields": {
+      "Firstname": "QA Edge",
+      "Lastname": "InvalidDate",
+      "Email": "qa.edge.invaliddate@example.com",
+      "Phone": "07000000006"
+    },
+    "expected": "Invalid date string should be rejected",
+    "formOpened": true,
+    "post": {
+      "status": 400,
+      "url": "https://automationintesting.online/ui-api/booking",
+      "body": "{\"errors\":[\"Failed to create booking\"]}"
+    },
+    "bookingId": null,
+    "cleanup": null,
+    "pageText": "Shady Meadows B&B\nRooms\nBooking\nAmenities\nLocation\nContact\nAdmin\nHome\nRooms\nSingle Room\nSingle Room\nAccessible\n Max 2 Guests\nRoom Description\n\nAenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.\n\nRoom Features\nTV\nWiFi\nSafe\nRoom Policies\nCheck-in & Check-out\nCheck-in: 3:00 PM - 8:00 PM\nCheck-out: By 11:00 AM\nEarly/Late: By arrangement\nHouse Rules\nNo smoking\nNo parties or events\nPets allowed (restrictions apply)\nBook This Room\n£100\nper night\nFailed to create booking\nPrice Summary\n£100 x NaN nights\n£NaN\nCleaning fee\n£25\nService fee\n£15\nTotal\n£NaN\nReserve NowCancel\nSimilar Rooms You Might Like\nDouble\n2 Guests\n£150/night\n\nVestibulum sollicitudin, lectus ac mollis consequat, lorem orci ultrices tellus, eleifend euismod tortor dui egestas erat. Phasellus et ipsum nisl.\n\nView Details\nSuite\n2 Guests\n£225/night\n\nEtiam metus metus, fringilla ac sagittis id, consequat vel neque. Nunc commodo quis nisl nec posuere. Etiam at accumsan ex.\n\nView Details\nShady Meadows B&B\n\nWelcome to Shady Meadows, a delightful Bed & Breakfast nestled in the hills on Newingtonfordburyshire. A place so beautiful you will never want to leave. All our rooms have comfortable beds and we provide breakfast from the locally sourced supermarket. It is a delightful place.\n\nContact Us\n Shady Meadows B&B, Shadows valley, Newingtonfordburyshire, Dilbery, N1 1AA\n 012345678901\n fake@fakeemail.com\nQuick Links\nHome\nRooms\nBooking\nCo",
+    "error": ""
+  }
+]

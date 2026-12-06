@@ -1,0 +1,46 @@
+{
+  "name": "A19_totalprice_vs_room_rate",
+  "columns": [
+    "id",
+    "room_id",
+    "price_per_night",
+    "checkin",
+    "checkout",
+    "nights",
+    "totalprice",
+    "expected_total"
+  ],
+  "rows": [
+    {
+      "id": 3,
+      "room_id": 2,
+      "price_per_night": 4000,
+      "checkin": "2026-03-05T00:00:00.000Z",
+      "checkout": "2026-03-03T00:00:00.000Z",
+      "nights": -2,
+      "totalprice": 8000,
+      "expected_total": -8000
+    },
+    {
+      "id": 4,
+      "room_id": 3,
+      "price_per_night": 3800,
+      "checkin": "2026-03-20T00:00:00.000Z",
+      "checkout": "2026-03-20T00:00:00.000Z",
+      "nights": 0,
+      "totalprice": 3800,
+      "expected_total": 0
+    },
+    {
+      "id": 8,
+      "room_id": 4,
+      "price_per_night": 6500,
+      "checkin": "2026-03-25T00:00:00.000Z",
+      "checkout": "2026-03-28T00:00:00.000Z",
+      "nights": 3,
+      "totalprice": 21000,
+      "expected_total": 19500
+    }
+  ],
+  "rowCount": 3
+}

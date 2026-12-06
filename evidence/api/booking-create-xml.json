@@ -1,0 +1,31 @@
+{
+  "name": "booking-create-xml",
+  "request": {
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "headers": {
+      "Content-Type": "text/xml",
+      "Accept": "application/xml"
+    },
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><booking><firstname>QAProbeXml</firstname><lastname>Assessment</lastname><totalprice>99</totalprice><depositpaid>false</depositpaid><bookingdates><checkin>2026-12-20</checkin><checkout>2026-12-22</checkout></bookingdates><additionalneeds>None</additionalneeds></booking>"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "458",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Sat, 05 Dec 2026 04:19:58 GMT",
+      "etag": "W/\"1ca-wNzCiz7f9lBpFzArDP6yQwZLZG8\"",
+      "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+      "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=8ZcvQvFyKpen9Pe7UbxIeUMSfX69R%2BQgnAyF22y8ryk%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796444398\"}],\"max_age\":3600}",
+      "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=8ZcvQvFyKpen9Pe7UbxIeUMSfX69R%2BQgnAyF22y8ryk%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796444398\"",
+      "server": "Heroku",
+      "via": "1.1 heroku-router",
+      "x-powered-by": "Express"
+    },
+    "body": "<?xml version='1.0'?>\n<created-booking>\n    <bookingid>4651</bookingid>\n    <booking>\n        <firstname>QAProbeXml</firstname>\n        <lastname>Assessment</lastname>\n        <totalprice>99</totalprice>\n        <depositpaid>true</depositpaid>\n        <bookingdates>\n            <checkin>2026-12-20</checkin>\n            <checkout>2026-12-22</checkout>\n        </bookingdates>\n        <additionalneeds>None</additionalneeds>\n    </booking>\n</created-booking>",
+    "json": null
+  },
+  "responseTimeMs": 303,
+  "error": ""
+}

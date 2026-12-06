@@ -1,0 +1,24 @@
+{
+  "name": "A6_overlapping_confirmed_bookings",
+  "columns": [
+    "booking_a",
+    "booking_b",
+    "room_id",
+    "a_checkin",
+    "a_checkout",
+    "b_checkin",
+    "b_checkout"
+  ],
+  "rows": [
+    {
+      "booking_a": 1,
+      "booking_b": 2,
+      "room_id": 1,
+      "a_checkin": "2026-03-10T00:00:00.000Z",
+      "a_checkout": "2026-03-14T00:00:00.000Z",
+      "b_checkin": "2026-03-12T00:00:00.000Z",
+      "b_checkout": "2026-03-15T00:00:00.000Z"
+    }
+  ],
+  "rowCount": 1
+}

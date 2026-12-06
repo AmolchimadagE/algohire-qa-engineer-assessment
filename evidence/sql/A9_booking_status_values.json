@@ -1,0 +1,22 @@
+{
+  "name": "A9_booking_status_values",
+  "columns": [
+    "status",
+    "rows"
+  ],
+  "rows": [
+    {
+      "status": "Confirmed",
+      "rows": 1
+    },
+    {
+      "status": "cancelled",
+      "rows": 1
+    },
+    {
+      "status": "confirmed",
+      "rows": 9
+    }
+  ],
+  "rowCount": 3
+}

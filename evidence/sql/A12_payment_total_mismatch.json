@@ -1,0 +1,30 @@
+{
+  "name": "A12_payment_total_mismatch",
+  "columns": [
+    "booking_id",
+    "totalprice",
+    "captured_total",
+    "payment_rows"
+  ],
+  "rows": [
+    {
+      "booking_id": 2,
+      "totalprice": 7500,
+      "captured_total": 15000,
+      "payment_rows": 2
+    },
+    {
+      "booking_id": 8,
+      "totalprice": 21000,
+      "captured_total": 25000,
+      "payment_rows": 1
+    },
+    {
+      "booking_id": 11,
+      "totalprice": 4000,
+      "captured_total": 0,
+      "payment_rows": 1
+    }
+  ],
+  "rowCount": 3
+}

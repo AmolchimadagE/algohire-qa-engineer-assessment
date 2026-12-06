@@ -1,0 +1,20 @@
+{
+  "name": "A15_payment_before_booking_created",
+  "columns": [
+    "booking_id",
+    "booking_created_at",
+    "payment_id",
+    "paid_at",
+    "amount"
+  ],
+  "rows": [
+    {
+      "booking_id": 6,
+      "booking_created_at": "2026-02-15T03:15:00.000Z",
+      "payment_id": 9,
+      "paid_at": "2026-02-15T03:10:00.000Z",
+      "amount": 2500
+    }
+  ],
+  "rowCount": 1
+}

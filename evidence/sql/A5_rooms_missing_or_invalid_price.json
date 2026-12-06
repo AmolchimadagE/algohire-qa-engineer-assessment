@@ -1,0 +1,24 @@
+{
+  "name": "A5_rooms_missing_or_invalid_price",
+  "columns": [
+    "id",
+    "room_number",
+    "room_type",
+    "price_per_night"
+  ],
+  "rows": [
+    {
+      "id": 5,
+      "room_number": "202",
+      "room_type": "Suite",
+      "price_per_night": null
+    },
+    {
+      "id": 7,
+      "room_number": "203",
+      "room_type": "Single",
+      "price_per_night": 0
+    }
+  ],
+  "rowCount": 2
+}

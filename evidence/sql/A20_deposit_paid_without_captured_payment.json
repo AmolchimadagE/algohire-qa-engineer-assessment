@@ -1,0 +1,24 @@
+{
+  "name": "A20_deposit_paid_without_captured_payment",
+  "columns": [
+    "id",
+    "totalprice",
+    "depositpaid",
+    "status"
+  ],
+  "rows": [
+    {
+      "id": 7,
+      "totalprice": 12000,
+      "depositpaid": true,
+      "status": "confirmed"
+    },
+    {
+      "id": 11,
+      "totalprice": 4000,
+      "depositpaid": true,
+      "status": "confirmed"
+    }
+  ],
+  "rowCount": 2
+}

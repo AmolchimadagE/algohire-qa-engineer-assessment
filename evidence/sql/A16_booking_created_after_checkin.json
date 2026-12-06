@@ -1,0 +1,22 @@
+{
+  "name": "A16_booking_created_after_checkin",
+  "columns": [
+    "id",
+    "room_id",
+    "guest_id",
+    "checkin",
+    "checkout",
+    "created_at"
+  ],
+  "rows": [
+    {
+      "id": 5,
+      "room_id": 4,
+      "guest_id": 6,
+      "checkin": "2026-02-10T00:00:00.000Z",
+      "checkout": "2026-02-13T00:00:00.000Z",
+      "created_at": "2026-02-20T06:30:00.000Z"
+    }
+  ],
+  "rowCount": 1
+}

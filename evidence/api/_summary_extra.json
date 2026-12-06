@@ -1,0 +1,62 @@
+[
+  {
+    "name": "filter-create-QAProbeFilterEarly",
+    "status": 200,
+    "timeMs": 1640,
+    "body": "{\"bookingid\":4974,\"booking\":{\"firstname\":\"QAProbeFilterEarly\",\"lastname\":\"QAProbeFilter\",\"totalprice\":111,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2026-12-20\",\"checkout\":\"2026-12-28\"},\"additionalneeds\":\"None\"}}"
+  },
+  {
+    "name": "filter-create-QAProbeFilterLate",
+    "status": 200,
+    "timeMs": 1190,
+    "body": "{\"bookingid\":4985,\"booking\":{\"firstname\":\"QAProbeFilterLate\",\"lastname\":\"QAProbeFilter\",\"totalprice\":111,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2026-12-25\",\"checkout\":\"2026-12-28\"},\"additionalneeds\":\"None\"}}"
+  },
+  {
+    "name": "filter-by-lastname",
+    "status": 200,
+    "timeMs": 219,
+    "body": "[{\"bookingid\":4974},{\"bookingid\":4985}]"
+  },
+  {
+    "name": "filter-checkin-gte-2026-12-22",
+    "status": 200,
+    "timeMs": 288,
+    "body": "[{\"bookingid\":4985}]"
+  },
+  {
+    "name": "filter-checkout-lte-2026-12-26",
+    "status": 200,
+    "timeMs": 302,
+    "body": "[]"
+  },
+  {
+    "name": "booking-update-xml",
+    "status": 200,
+    "timeMs": 313,
+    "body": "<?xml version='1.0'?>\n<booking>\n    <firstname>QAProbeFilterEarly</firstname>\n    <lastname>QAProbeFilter</lastname>\n    <totalprice>222</totalprice>\n    <depositpaid>true</depositpaid>\n    <bookingdates>\n        <checkin>2026-12-20</checkin>\n        <checkout>2026-12-28</checkout>\n    </bookingdates>\n    <additionalneeds>XML update</additionalneeds>\n</booking>"
+  },
+  {
+    "name": "booking-delete-basic-auth",
+    "status": 201,
+    "timeMs": 213,
+    "body": "Created"
+  },
+  {
+    "name": "booking-get-ids-xml-accept",
+    "status": 200,
+    "timeMs": 673,
+    "body": "[{\"bookingid\":1},{\"bookingid\":2},{\"bookingid\":3},{\"bookingid\":4},{\"bookingid\":5},{\"bookingid\":6},{\"bookingid\":7},{\"bookingid\":8},{\"bookingid\":9},{\"bookingid\":10},{\"bookingid\":11},{\"bookingid\":12},{\"bookingid\":13},{\"bookingid\":14},{\"bookingid\":15},{\"bookingid\":16},{\"bookingid\":17},{\"bookingid\":18},{\"bookingid\":19},{\"bookingid\":21},{\"bookingid\":22},{\"bookingid\":23},{\"bookingid\":24},{\"bookingid\":25},{\"bookingid\":26},{\"bookingid\":27},{\"bookingid\":28},{\"bookingid\":29},{\"bookingid\":31},{\"bookingid\":32},{\"bookingid\":33},{\"bookingid\":34},{\"bookingid\":35},{\"bookingid\":38},{\"bookingid\":39},{\"bookingid\":40},{\"bookingid\":41},{\"bookingid\":43},{\"bookingid\":44},{\"bookingid\":46},{\"bookingid\":47},{\"bookingid\":48},{\"bookingid\":49},{\"bookingid\":50},{\"bookingid\":51},{\"bookingid\":52},{\"bookingid\":54},{\"bookingid\":55},{\"bookingid\":56},{\"bookingid\":57},{\"bookingid\":58},{\"bookingid\":60},{\"bookingid\":61},{\"booki"
+  },
+  {
+    "name": "booking-create-json-with-xml-accept",
+    "status": 200,
+    "timeMs": 215,
+    "body": "<?xml version='1.0'?>\n<created-booking>\n    <bookingid>4999</bookingid>\n    <booking>\n        <firstname>QAProbeAccept</firstname>\n        <lastname>Assessment</lastname>\n        <totalprice>10</totalprice>\n        <depositpaid>false</depositpaid>\n        <bookingdates>\n            <checkin>2026-12-20</checkin>\n            <checkout>2026-12-22</checkout>\n        </bookingdates>\n    </booking>\n</created-booking>"
+  },
+  {
+    "name": "cleanup-filter-early",
+    "status": 201,
+    "timeMs": 230,
+    "body": "Created"
+  }
+]

@@ -1,0 +1,684 @@
+[
+  {
+    "name": "Q1_rooms_confirmed_bookings_value",
+    "columns": [
+      "id",
+      "room_number",
+      "room_type",
+      "confirmed_bookings",
+      "total_booked_value"
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "room_number": "101",
+        "room_type": "Single",
+        "confirmed_bookings": 2,
+        "total_booked_value": 17500
+      },
+      {
+        "id": 2,
+        "room_number": "102",
+        "room_type": "Double",
+        "confirmed_bookings": 3,
+        "total_booked_value": 28000
+      },
+      {
+        "id": 3,
+        "room_number": "103",
+        "room_type": "Twin",
+        "confirmed_bookings": 1,
+        "total_booked_value": 3800
+      },
+      {
+        "id": 4,
+        "room_number": "201",
+        "room_type": "Family",
+        "confirmed_bookings": 2,
+        "total_booked_value": 40500
+      },
+      {
+        "id": 5,
+        "room_number": "202",
+        "room_type": "Suite",
+        "confirmed_bookings": 0,
+        "total_booked_value": 0
+      },
+      {
+        "id": 6,
+        "room_number": "101",
+        "room_type": "Double",
+        "confirmed_bookings": 1,
+        "total_booked_value": 4000
+      },
+      {
+        "id": 7,
+        "room_number": "203",
+        "room_type": "Single",
+        "confirmed_bookings": 0,
+        "total_booked_value": 0
+      }
+    ],
+    "rowCount": 7
+  },
+  {
+    "name": "Q2_guests_with_multiple_bookings",
+    "columns": [
+      "id",
+      "firstname",
+      "lastname",
+      "booking_count"
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "firstname": "Rahul",
+        "lastname": "Verma",
+        "booking_count": 2
+      },
+      {
+        "id": 2,
+        "firstname": "Meera",
+        "lastname": "Nair",
+        "booking_count": 2
+      },
+      {
+        "id": 6,
+        "firstname": "Daniel",
+        "lastname": "Joseph",
+        "booking_count": 2
+      }
+    ],
+    "rowCount": 3
+  },
+  {
+    "name": "Q3_rooms_available_12_to_14_march",
+    "columns": [
+      "id",
+      "room_number",
+      "room_type",
+      "price_per_night"
+    ],
+    "rows": [
+      {
+        "id": 2,
+        "room_number": "102",
+        "room_type": "Double",
+        "price_per_night": 4000
+      },
+      {
+        "id": 3,
+        "room_number": "103",
+        "room_type": "Twin",
+        "price_per_night": 3800
+      },
+      {
+        "id": 4,
+        "room_number": "201",
+        "room_type": "Family",
+        "price_per_night": 6500
+      },
+      {
+        "id": 5,
+        "room_number": "202",
+        "room_type": "Suite",
+        "price_per_night": null
+      },
+      {
+        "id": 7,
+        "room_number": "203",
+        "room_type": "Single",
+        "price_per_night": 0
+      }
+    ],
+    "rowCount": 5
+  },
+  {
+    "name": "Q4_nights_booked_per_room_march_2026",
+    "columns": [
+      "id",
+      "room_number",
+      "nights_booked_march"
+    ],
+    "rows": [
+      {
+        "id": 1,
+        "room_number": "101",
+        "nights_booked_march": 7
+      },
+      {
+        "id": 2,
+        "room_number": "102",
+        "nights_booked_march": 3
+      },
+      {
+        "id": 3,
+        "room_number": "103",
+        "nights_booked_march": 0
+      },
+      {
+        "id": 4,
+        "room_number": "201",
+        "nights_booked_march": 3
+      },
+      {
+        "id": 5,
+        "room_number": "202",
+        "nights_booked_march": 0
+      },
+      {
+        "id": 6,
+        "room_number": "101",
+        "nights_booked_march": 1
+      },
+      {
+        "id": 7,
+        "room_number": "203",
+        "nights_booked_march": 0
+      }
+    ],
+    "rowCount": 7
+  },
+  {
+    "name": "A1_duplicate_guest_identities",
+    "columns": [
+      "firstname",
+      "lastname",
+      "phone",
+      "rows",
+      "guest_ids",
+      "emails"
+    ],
+    "rows": [
+      {
+        "firstname": "rahul",
+        "lastname": "verma",
+        "phone": "9800000001",
+        "rows": 2,
+        "guest_ids": [
+          1,
+          4
+        ],
+        "emails": [
+          "rahul.verma@example.com",
+          "Rahul.Verma@example.com"
+        ]
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A2_malformed_guest_emails",
+    "columns": [
+      "id",
+      "firstname",
+      "lastname",
+      "email"
+    ],
+    "rows": [
+      {
+        "id": 5,
+        "firstname": "Fatima",
+        "lastname": "Khan",
+        "email": "fatima.khanexample.com"
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A3_guests_missing_phone",
+    "columns": [
+      "id",
+      "firstname",
+      "lastname",
+      "phone"
+    ],
+    "rows": [
+      {
+        "id": 3,
+        "firstname": "Arjun",
+        "lastname": "Mehta",
+        "phone": null
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A4_duplicate_room_numbers",
+    "columns": [
+      "room_number",
+      "rows",
+      "room_ids",
+      "types"
+    ],
+    "rows": [
+      {
+        "room_number": "101",
+        "rows": 2,
+        "room_ids": [
+          6,
+          1
+        ],
+        "types": [
+          "Double",
+          "Single"
+        ]
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A5_rooms_missing_or_invalid_price",
+    "columns": [
+      "id",
+      "room_number",
+      "room_type",
+      "price_per_night"
+    ],
+    "rows": [
+      {
+        "id": 5,
+        "room_number": "202",
+        "room_type": "Suite",
+        "price_per_night": null
+      },
+      {
+        "id": 7,
+        "room_number": "203",
+        "room_type": "Single",
+        "price_per_night": 0
+      }
+    ],
+    "rowCount": 2
+  },
+  {
+    "name": "A6_overlapping_confirmed_bookings",
+    "columns": [
+      "booking_a",
+      "booking_b",
+      "room_id",
+      "a_checkin",
+      "a_checkout",
+      "b_checkin",
+      "b_checkout"
+    ],
+    "rows": [
+      {
+        "booking_a": 1,
+        "booking_b": 2,
+        "room_id": 1,
+        "a_checkin": "2026-03-10T00:00:00.000Z",
+        "a_checkout": "2026-03-14T00:00:00.000Z",
+        "b_checkin": "2026-03-12T00:00:00.000Z",
+        "b_checkout": "2026-03-15T00:00:00.000Z"
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A7_invalid_booking_nights",
+    "columns": [
+      "id",
+      "room_id",
+      "guest_id",
+      "checkin",
+      "checkout",
+      "nights",
+      "status"
+    ],
+    "rows": [
+      {
+        "id": 3,
+        "room_id": 2,
+        "guest_id": 3,
+        "checkin": "2026-03-05T00:00:00.000Z",
+        "checkout": "2026-03-03T00:00:00.000Z",
+        "nights": -2,
+        "status": "confirmed"
+      },
+      {
+        "id": 4,
+        "room_id": 3,
+        "guest_id": 4,
+        "checkin": "2026-03-20T00:00:00.000Z",
+        "checkout": "2026-03-20T00:00:00.000Z",
+        "nights": 0,
+        "status": "confirmed"
+      }
+    ],
+    "rowCount": 2
+  },
+  {
+    "name": "A8_orphan_bookings",
+    "columns": [
+      "booking_id",
+      "room_id",
+      "guest_id",
+      "problem"
+    ],
+    "rows": [
+      {
+        "booking_id": 7,
+        "room_id": 2,
+        "guest_id": 42,
+        "problem": "missing guest"
+      },
+      {
+        "booking_id": 6,
+        "room_id": 9,
+        "guest_id": 7,
+        "problem": "missing room"
+      }
+    ],
+    "rowCount": 2
+  },
+  {
+    "name": "A9_booking_status_values",
+    "columns": [
+      "status",
+      "rows"
+    ],
+    "rows": [
+      {
+        "status": "Confirmed",
+        "rows": 1
+      },
+      {
+        "status": "cancelled",
+        "rows": 1
+      },
+      {
+        "status": "confirmed",
+        "rows": 9
+      }
+    ],
+    "rowCount": 3
+  },
+  {
+    "name": "A10_duplicate_payments",
+    "columns": [
+      "booking_id",
+      "amount",
+      "status",
+      "paid_at",
+      "rows",
+      "payment_ids"
+    ],
+    "rows": [
+      {
+        "booking_id": 2,
+        "amount": 7500,
+        "status": "captured",
+        "paid_at": "2026-02-03T06:01:00.000Z",
+        "rows": 2,
+        "payment_ids": [
+          2,
+          3
+        ]
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A11_orphan_payments",
+    "columns": [
+      "payment_id",
+      "booking_id",
+      "amount",
+      "status",
+      "paid_at"
+    ],
+    "rows": [
+      {
+        "payment_id": 7,
+        "booking_id": 15,
+        "amount": 4000,
+        "status": "captured",
+        "paid_at": "2026-02-24T07:30:00.000Z"
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A12_payment_total_mismatch",
+    "columns": [
+      "booking_id",
+      "totalprice",
+      "captured_total",
+      "payment_rows"
+    ],
+    "rows": [
+      {
+        "booking_id": 2,
+        "totalprice": 7500,
+        "captured_total": 15000,
+        "payment_rows": 2
+      },
+      {
+        "booking_id": 8,
+        "totalprice": 21000,
+        "captured_total": 25000,
+        "payment_rows": 1
+      },
+      {
+        "booking_id": 11,
+        "totalprice": 4000,
+        "captured_total": 0,
+        "payment_rows": 1
+      }
+    ],
+    "rowCount": 3
+  },
+  {
+    "name": "A13_confirmed_without_captured_payment",
+    "columns": [
+      "id",
+      "totalprice",
+      "depositpaid",
+      "status"
+    ],
+    "rows": [
+      {
+        "id": 3,
+        "totalprice": 8000,
+        "depositpaid": false,
+        "status": "confirmed"
+      },
+      {
+        "id": 4,
+        "totalprice": 3800,
+        "depositpaid": false,
+        "status": "confirmed"
+      },
+      {
+        "id": 7,
+        "totalprice": 12000,
+        "depositpaid": true,
+        "status": "confirmed"
+      },
+      {
+        "id": 10,
+        "totalprice": 8000,
+        "depositpaid": false,
+        "status": "confirmed"
+      },
+      {
+        "id": 11,
+        "totalprice": 4000,
+        "depositpaid": true,
+        "status": "confirmed"
+      }
+    ],
+    "rowCount": 5
+  },
+  {
+    "name": "A14_cancelled_with_captured_payment",
+    "columns": [
+      "booking_id",
+      "status",
+      "totalprice",
+      "payment_id",
+      "amount",
+      "payment_status"
+    ],
+    "rows": [
+      {
+        "booking_id": 9,
+        "status": "cancelled",
+        "totalprice": 7600,
+        "payment_id": 6,
+        "amount": 7600,
+        "payment_status": "captured"
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A15_payment_before_booking_created",
+    "columns": [
+      "booking_id",
+      "booking_created_at",
+      "payment_id",
+      "paid_at",
+      "amount"
+    ],
+    "rows": [
+      {
+        "booking_id": 6,
+        "booking_created_at": "2026-02-15T03:15:00.000Z",
+        "payment_id": 9,
+        "paid_at": "2026-02-15T03:10:00.000Z",
+        "amount": 2500
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A16_booking_created_after_checkin",
+    "columns": [
+      "id",
+      "room_id",
+      "guest_id",
+      "checkin",
+      "checkout",
+      "created_at"
+    ],
+    "rows": [
+      {
+        "id": 5,
+        "room_id": 4,
+        "guest_id": 6,
+        "checkin": "2026-02-10T00:00:00.000Z",
+        "checkout": "2026-02-13T00:00:00.000Z",
+        "created_at": "2026-02-20T06:30:00.000Z"
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A17_guest_created_after_booking",
+    "columns": [
+      "booking_id",
+      "guest_id",
+      "booking_created",
+      "guest_created"
+    ],
+    "rows": [
+      {
+        "booking_id": 9,
+        "guest_id": 8,
+        "booking_created": "2026-02-22T00:00:00.000Z",
+        "guest_created": "2026-02-25T00:00:00.000Z"
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A18_orphan_messages",
+    "columns": [
+      "message_id",
+      "guest_id",
+      "subject",
+      "created_at"
+    ],
+    "rows": [
+      {
+        "message_id": 3,
+        "guest_id": 99,
+        "subject": "Refund request",
+        "created_at": "2026-02-23T13:00:00.000Z"
+      }
+    ],
+    "rowCount": 1
+  },
+  {
+    "name": "A19_totalprice_vs_room_rate",
+    "columns": [
+      "id",
+      "room_id",
+      "price_per_night",
+      "checkin",
+      "checkout",
+      "nights",
+      "totalprice",
+      "expected_total"
+    ],
+    "rows": [
+      {
+        "id": 3,
+        "room_id": 2,
+        "price_per_night": 4000,
+        "checkin": "2026-03-05T00:00:00.000Z",
+        "checkout": "2026-03-03T00:00:00.000Z",
+        "nights": -2,
+        "totalprice": 8000,
+        "expected_total": -8000
+      },
+      {
+        "id": 4,
+        "room_id": 3,
+        "price_per_night": 3800,
+        "checkin": "2026-03-20T00:00:00.000Z",
+        "checkout": "2026-03-20T00:00:00.000Z",
+        "nights": 0,
+        "totalprice": 3800,
+        "expected_total": 0
+      },
+      {
+        "id": 8,
+        "room_id": 4,
+        "price_per_night": 6500,
+        "checkin": "2026-03-25T00:00:00.000Z",
+        "checkout": "2026-03-28T00:00:00.000Z",
+        "nights": 3,
+        "totalprice": 21000,
+        "expected_total": 19500
+      }
+    ],
+    "rowCount": 3
+  },
+  {
+    "name": "A20_deposit_paid_without_captured_payment",
+    "columns": [
+      "id",
+      "totalprice",
+      "depositpaid",
+      "status"
+    ],
+    "rows": [
+      {
+        "id": 7,
+        "totalprice": 12000,
+        "depositpaid": true,
+        "status": "confirmed"
+      },
+      {
+        "id": 11,
+        "totalprice": 4000,
+        "depositpaid": true,
+        "status": "confirmed"
+      }
+    ],
+    "rowCount": 2
+  }
+]

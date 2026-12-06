@@ -1,0 +1,12 @@
+﻿
+Running 8 tests using 1 worker
+
+[1/8] [chromium] ΓÇ║ automation\tests\api-integration.spec.ts:6:3 ΓÇ║ UI / API agreement ΓÇ║ TC-032 product API rejects a booking for a nonexistent room
+[2/8] [chromium] ΓÇ║ automation\tests\api-lifecycle.spec.ts:15:3 ΓÇ║ Restful-booker API ΓÇ║ chained lifecycle: auth -> create -> read -> PUT -> PATCH -> DELETE -> gone
+[3/8] [chromium] ΓÇ║ automation\tests\api-lifecycle.spec.ts:92:3 ΓÇ║ Restful-booker API ΓÇ║ unauthenticated writes are rejected with 403
+[4/8] [chromium] ΓÇ║ automation\tests\booking.spec.ts:16:3 ΓÇ║ Booking rules ΓÇ║ TC-011 valid booking is created, confirmed and cleaned up
+[5/8] [chromium] ΓÇ║ automation\tests\booking.spec.ts:41:3 ΓÇ║ Booking rules ΓÇ║ TC-013 past check-in dates are rejected
+[6/8] [chromium] ΓÇ║ automation\tests\booking.spec.ts:64:3 ΓÇ║ Booking rules ΓÇ║ TC-014 checkout before check-in is rejected
+[7/8] [chromium] ΓÇ║ automation\tests\booking.spec.ts:77:3 ΓÇ║ Booking rules ΓÇ║ TC-015 same-day zero-night booking is rejected
+[8/8] [chromium] ΓÇ║ automation\tests\booking.spec.ts:90:3 ΓÇ║ Booking rules ΓÇ║ TC-023 invalid date string never produces NaN pricing
+  8 passed (40.0s)

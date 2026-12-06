@@ -1,0 +1,32 @@
+[
+  {
+    "name": "checkout-filter-create-EarlyOut",
+    "status": 200,
+    "body": "{\"bookingid\":136,\"booking\":{\"firstname\":\"EarlyOut\",\"lastname\":\"QAProbeCheckout\",\"totalprice\":100,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2026-12-18\",\"checkout\":\"2026-12-21\"}}}"
+  },
+  {
+    "name": "checkout-filter-create-LateOut",
+    "status": 200,
+    "body": "{\"bookingid\":145,\"booking\":{\"firstname\":\"LateOut\",\"lastname\":\"QAProbeCheckout\",\"totalprice\":100,\"depositpaid\":false,\"bookingdates\":{\"checkin\":\"2026-12-24\",\"checkout\":\"2026-12-28\"}}}"
+  },
+  {
+    "name": "checkout-filter-eq-2026-12-26",
+    "status": 200,
+    "body": "[{\"bookingid\":136}]"
+  },
+  {
+    "name": "checkout-filter-eq-2026-12-20",
+    "status": 200,
+    "body": "[]"
+  },
+  {
+    "name": "checkout-filter-cleanup-136",
+    "status": 403,
+    "body": "Forbidden"
+  },
+  {
+    "name": "checkout-filter-cleanup-145",
+    "status": 403,
+    "body": "Forbidden"
+  }
+]

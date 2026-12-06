@@ -1,0 +1,28 @@
+{
+  "name": "A1_duplicate_guest_identities",
+  "columns": [
+    "firstname",
+    "lastname",
+    "phone",
+    "rows",
+    "guest_ids",
+    "emails"
+  ],
+  "rows": [
+    {
+      "firstname": "rahul",
+      "lastname": "verma",
+      "phone": "9800000001",
+      "rows": 2,
+      "guest_ids": [
+        1,
+        4
+      ],
+      "emails": [
+        "rahul.verma@example.com",
+        "Rahul.Verma@example.com"
+      ]
+    }
+  ],
+  "rowCount": 1
+}

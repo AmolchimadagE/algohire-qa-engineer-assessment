@@ -1,0 +1,62 @@
+{
+  "name": "Q1_rooms_confirmed_bookings_value",
+  "columns": [
+    "id",
+    "room_number",
+    "room_type",
+    "confirmed_bookings",
+    "total_booked_value"
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "room_number": "101",
+      "room_type": "Single",
+      "confirmed_bookings": 2,
+      "total_booked_value": 17500
+    },
+    {
+      "id": 2,
+      "room_number": "102",
+      "room_type": "Double",
+      "confirmed_bookings": 3,
+      "total_booked_value": 28000
+    },
+    {
+      "id": 3,
+      "room_number": "103",
+      "room_type": "Twin",
+      "confirmed_bookings": 1,
+      "total_booked_value": 3800
+    },
+    {
+      "id": 4,
+      "room_number": "201",
+      "room_type": "Family",
+      "confirmed_bookings": 2,
+      "total_booked_value": 40500
+    },
+    {
+      "id": 5,
+      "room_number": "202",
+      "room_type": "Suite",
+      "confirmed_bookings": 0,
+      "total_booked_value": 0
+    },
+    {
+      "id": 6,
+      "room_number": "101",
+      "room_type": "Double",
+      "confirmed_bookings": 1,
+      "total_booked_value": 4000
+    },
+    {
+      "id": 7,
+      "room_number": "203",
+      "room_type": "Single",
+      "confirmed_bookings": 0,
+      "total_booked_value": 0
+    }
+  ],
+  "rowCount": 7
+}

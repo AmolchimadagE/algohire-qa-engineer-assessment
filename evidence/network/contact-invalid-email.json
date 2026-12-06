@@ -1,0 +1,8 @@
+{
+  "post": {
+    "status": 400,
+    "url": "https://automationintesting.online/ui-api/message",
+    "body": "[\"must be a well-formed email address\"]"
+  },
+  "id": null
+}

@@ -1,0 +1,39 @@
+{
+  "name": "booking-create-missing-field",
+  "request": {
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "body": {
+      "lastname": "NoFirstname",
+      "totalprice": 100,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-12-20",
+        "checkout": "2026-12-22"
+      }
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-length": "21",
+      "content-type": "text/plain; charset=utf-8",
+      "date": "Sat, 05 Dec 2026 04:19:58 GMT",
+      "etag": "W/\"15-/6VXivhc2MKdLfIkLcUE47K6aH0\"",
+      "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+      "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=8ZcvQvFyKpen9Pe7UbxIeUMSfX69R%2BQgnAyF22y8ryk%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796444398\"}],\"max_age\":3600}",
+      "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=8ZcvQvFyKpen9Pe7UbxIeUMSfX69R%2BQgnAyF22y8ryk%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796444398\"",
+      "server": "Heroku",
+      "via": "1.1 heroku-router",
+      "x-powered-by": "Express"
+    },
+    "body": "Internal Server Error",
+    "json": null
+  },
+  "responseTimeMs": 305,
+  "error": ""
+}

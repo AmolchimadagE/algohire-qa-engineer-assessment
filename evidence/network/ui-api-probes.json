@@ -1,0 +1,121 @@
+{
+  "probes": [
+    {
+      "name": "ui-api-unknown-roomid",
+      "request": {
+        "bookingdates": {
+          "checkin": "2026-12-20",
+          "checkout": "2026-12-22"
+        },
+        "depositpaid": false,
+        "email": "qa.api.probe@example.com",
+        "firstname": "QA Api",
+        "lastname": "Probe",
+        "phone": "07000000099",
+        "roomid": 9999
+      },
+      "response": {
+        "status": 201,
+        "body": "{\"bookingdates\":{\"checkin\":\"2026-12-20\",\"checkout\":\"2026-12-22\"},\"bookingid\":5,\"depositpaid\":false,\"firstname\":\"QA Api\",\"lastname\":\"Probe\",\"roomid\":9999}",
+        "json": {
+          "bookingdates": {
+            "checkin": "2026-12-20",
+            "checkout": "2026-12-22"
+          },
+          "bookingid": 5,
+          "depositpaid": false,
+          "firstname": "QA Api",
+          "lastname": "Probe",
+          "roomid": 9999
+        }
+      }
+    },
+    {
+      "name": "ui-api-missing-roomid",
+      "request": {
+        "bookingdates": {
+          "checkin": "2026-12-20",
+          "checkout": "2026-12-22"
+        },
+        "depositpaid": false,
+        "email": "qa.api.probe@example.com",
+        "firstname": "QA Api",
+        "lastname": "NoRoom",
+        "phone": "07000000099"
+      },
+      "response": {
+        "status": 400,
+        "body": "{\"errors\":[\"must be greater than or equal to 1\"]}",
+        "json": {
+          "errors": [
+            "must be greater than or equal to 1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ui-api-past-dates",
+      "request": {
+        "bookingdates": {
+          "checkin": "2026-11-01",
+          "checkout": "2026-11-03"
+        },
+        "depositpaid": false,
+        "email": "qa.api.probe@example.com",
+        "firstname": "QA Api",
+        "lastname": "Past",
+        "phone": "07000000099",
+        "roomid": 1
+      },
+      "response": {
+        "status": 201,
+        "body": "{\"bookingdates\":{\"checkin\":\"2026-11-01\",\"checkout\":\"2026-11-03\"},\"bookingid\":6,\"depositpaid\":false,\"firstname\":\"QA Api\",\"lastname\":\"Past\",\"roomid\":1}",
+        "json": {
+          "bookingdates": {
+            "checkin": "2026-11-01",
+            "checkout": "2026-11-03"
+          },
+          "bookingid": 6,
+          "depositpaid": false,
+          "firstname": "QA Api",
+          "lastname": "Past",
+          "roomid": 1
+        }
+      }
+    },
+    {
+      "name": "ui-api-same-day",
+      "request": {
+        "bookingdates": {
+          "checkin": "2026-12-20",
+          "checkout": "2026-12-20"
+        },
+        "depositpaid": false,
+        "email": "qa.api.probe@example.com",
+        "firstname": "QA Api",
+        "lastname": "SameDay",
+        "phone": "07000000099",
+        "roomid": 1
+      },
+      "response": {
+        "status": 409,
+        "body": "{\"error\":\"Failed to create booking\"}",
+        "json": {
+          "error": "Failed to create booking"
+        }
+      }
+    }
+  ],
+  "cleanups": [
+    {
+      "id": 5,
+      "status": 200,
+      "body": "{\"success\":true}"
+    },
+    {
+      "id": 6,
+      "status": 200,
+      "body": "{\"success\":true}"
+    }
+  ]
+}

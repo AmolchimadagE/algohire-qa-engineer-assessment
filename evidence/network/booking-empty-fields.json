@@ -1,0 +1,9 @@
+{
+  "post": {
+    "status": 400,
+    "url": "https://automationintesting.online/ui-api/booking",
+    "body": "{\"errors\":[\"must not be empty\",\"must not be empty\",\"size must be between 11 and 21\",\"Firstname should not be blank\",\"size must be between 3 and 18\",\"Lastname should not be blank\",\"size must be between 3 and 30\"]}"
+  },
+  "bookingId": null,
+  "cleanup": null
+}

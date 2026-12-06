@@ -1,0 +1,36 @@
+{
+  "name": "auth-valid",
+  "request": {
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/auth",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "body": {
+      "username": "admin",
+      "password": "[redacted]"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "27",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sat, 05 Dec 2026 04:19:52 GMT",
+      "etag": "W/\"1b-CqEc97rHfbCeUyyEZF4UpFt/wEM\"",
+      "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+      "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=1yuIziDe0uMUEUaoaJ68rXTmzWJwCKCEMDS2sCTTbB4%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796444392\"}],\"max_age\":3600}",
+      "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=1yuIziDe0uMUEUaoaJ68rXTmzWJwCKCEMDS2sCTTbB4%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796444392\"",
+      "server": "Heroku",
+      "via": "1.1 heroku-router",
+      "x-powered-by": "Express"
+    },
+    "body": "{\"token\":\"[redacted]\"}",
+    "json": {
+      "token": "[redacted]"
+    }
+  },
+  "responseTimeMs": 2115,
+  "error": ""
+}

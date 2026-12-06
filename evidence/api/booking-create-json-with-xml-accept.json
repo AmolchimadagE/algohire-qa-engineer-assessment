@@ -1,0 +1,40 @@
+{
+  "name": "booking-create-json-with-xml-accept",
+  "request": {
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "headers": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "body": {
+      "firstname": "QAProbeAccept",
+      "lastname": "Assessment",
+      "totalprice": 10,
+      "depositpaid": false,
+      "bookingdates": {
+        "checkin": "2026-12-20",
+        "checkout": "2026-12-22"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "414",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Sat, 05 Dec 2026 04:20:39 GMT",
+      "etag": "W/\"19e-FwT2vBSExNJeX+YyqmqtOEDt0Oo\"",
+      "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+      "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=YIc82dB9OyygVUg7ioLgccOIWF7i%2BbLHMeGmkTnkz3I%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796444439\"}],\"max_age\":3600}",
+      "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=YIc82dB9OyygVUg7ioLgccOIWF7i%2BbLHMeGmkTnkz3I%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796444439\"",
+      "server": "Heroku",
+      "via": "1.1 heroku-router",
+      "x-powered-by": "Express"
+    },
+    "body": "<?xml version='1.0'?>\n<created-booking>\n    <bookingid>4999</bookingid>\n    <booking>\n        <firstname>QAProbeAccept</firstname>\n        <lastname>Assessment</lastname>\n        <totalprice>10</totalprice>\n        <depositpaid>false</depositpaid>\n        <bookingdates>\n            <checkin>2026-12-20</checkin>\n            <checkout>2026-12-22</checkout>\n        </bookingdates>\n    </booking>\n</created-booking>",
+    "json": null
+  },
+  "responseTimeMs": 215,
+  "error": ""
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Q3_rooms_available_12_to_14_march",
+  "columns": [
+    "id",
+    "room_number",
+    "room_type",
+    "price_per_night"
+  ],
+  "rows": [
+    {
+      "id": 2,
+      "room_number": "102",
+      "room_type": "Double",
+      "price_per_night": 4000
+    },
+    {
+      "id": 3,
+      "room_number": "103",
+      "room_type": "Twin",
+      "price_per_night": 3800
+    },
+    {
+      "id": 4,
+      "room_number": "201",
+      "room_type": "Family",
+      "price_per_night": 6500
+    },
+    {
+      "id": 5,
+      "room_number": "202",
+      "room_type": "Suite",
+      "price_per_night": null
+    },
+    {
+      "id": 7,
+      "room_number": "203",
+      "room_type": "Single",
+      "price_per_night": 0
+    }
+  ],
+  "rowCount": 5
+}

@@ -1,0 +1,9 @@
+{
+  "post": {
+    "status": 400,
+    "url": "https://automationintesting.online/ui-api/booking",
+    "body": "{\"errors\":[\"must be a well-formed email address\"]}"
+  },
+  "bookingId": null,
+  "cleanup": null
+}

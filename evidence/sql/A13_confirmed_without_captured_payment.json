@@ -1,0 +1,42 @@
+{
+  "name": "A13_confirmed_without_captured_payment",
+  "columns": [
+    "id",
+    "totalprice",
+    "depositpaid",
+    "status"
+  ],
+  "rows": [
+    {
+      "id": 3,
+      "totalprice": 8000,
+      "depositpaid": false,
+      "status": "confirmed"
+    },
+    {
+      "id": 4,
+      "totalprice": 3800,
+      "depositpaid": false,
+      "status": "confirmed"
+    },
+    {
+      "id": 7,
+      "totalprice": 12000,
+      "depositpaid": true,
+      "status": "confirmed"
+    },
+    {
+      "id": 10,
+      "totalprice": 8000,
+      "depositpaid": false,
+      "status": "confirmed"
+    },
+    {
+      "id": 11,
+      "totalprice": 4000,
+      "depositpaid": true,
+      "status": "confirmed"
+    }
+  ],
+  "rowCount": 5
+}
